@@ -2,7 +2,7 @@
  * y el celular. Siempre pide primero la versión nueva a internet; si no hay conexión usa
  * la copia guardada. Los videos no se guardan (son grandes y el navegador los pide en partes). */
 'use strict';
-const CACHE = 'cinco-reinos-v1';
+const CACHE = 'cinco-reinos-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {

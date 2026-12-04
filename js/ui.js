@@ -31,7 +31,9 @@
     // Sin cuenta iniciada solo se ve la pantalla de entrar (js/cuenta.js pone la guardia).
     if (typeof UI.guardia === 'function') ui.pantalla = UI.guardia(ui.pantalla);
     const enBatalla = ui.pantalla === 'batalla';
-    const html = (VISTAS[ui.pantalla] || VISTAS.inicio)() + (enBatalla ? '' : R.htmlBotonAudio('flotante'));
+    // El menú trae su propio engranaje en la barra de arriba; la batalla, en el menú del costado.
+    const conEngranaje = !enBatalla && ui.pantalla !== 'inicio';
+    const html = (VISTAS[ui.pantalla] || VISTAS.inicio)() + (conEngranaje ? R.htmlBotonAudio('flotante') : '');
     // En la batalla se cambia solo lo que cambió (mucho más liviano en el celular).
     const firma = `${ui.pantalla}|${ui.partida}`;
     if (enBatalla && raiz.Morph && app.dataset.firma === firma) raiz.Morph.morfar(app, html);
@@ -137,6 +139,7 @@
     ui.reinosJugador = reinos.slice();
     ui.rival = rival || null;
     ui.ultimaPartida = { reinos: reinos.slice(), mazo: mazoPropio ? mazoPropio.slice() : null, rival: ui.rival };
+    if (raiz.Registro) raiz.Registro.reiniciar();
     ui.estado = M.nuevaPartida({
       nombres: [UI.nombreJugador || 'Vos', rival ? rival.nombre : 'Rival IA'], reinos: [reinos, rival ? rival.reinos : reinosAlAzar()],
       mazos: [mazoPropio || null, rival ? rival.mazo : null], vidas: [null, rival ? rival.vida : null], ia: [false, true],
@@ -207,6 +210,7 @@
       if (partida !== ui.partida) return;
       const terminoAhora = ui.estado.ganador === null && res.estado.ganador !== null;
       if (terminoAhora && typeof UI.alTerminar === 'function') ui.premio = UI.alTerminar(res.estado.ganador === HUMANO);
+      if (raiz.Registro) raiz.Registro.anotar(ui.estado, res.eventos);
       ui.estado = res.estado;
       render();
       Fx.animarAparicion(res.eventos, buscar);
@@ -295,6 +299,7 @@
     ui.rival = null;
     ui.remoto = { enviar, rival, espectador: !!espectador };
     ui.ultimaPartida = null;
+    if (raiz.Registro) raiz.Registro.reiniciar();
     ui.estado = estado;
     limpiarSeleccion();
     ui.ocupado = true;
@@ -441,6 +446,7 @@
     ficha: (el) => clickFicha(el.dataset.uid, Number(el.dataset.lado)),
     heroe: (el) => clickHeroe(Number(el.dataset.lado)),
     ajustes: () => { if (raiz.Ajustes) raiz.Ajustes.abrirPanel(); },
+    'ajustes-salir': () => { if (raiz.Ajustes) raiz.Ajustes.cerrarJuego(); },
     audio: () => {
       if (!raiz.Sonido) return;
       const modo = raiz.Sonido.alternarModo();

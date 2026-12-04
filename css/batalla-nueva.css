@@ -1,0 +1,166 @@
+/* Batalla con la interfaz nueva (diciembre): castillo arriba, mesa de piedra, menú al costado,
+ * registro de combate, orbe de maná y medallón de "Terminar turno". Gana sobre batalla.css y epico.css. */
+
+/* ---- Fondo: castillo arriba y piedra abajo -------------------------------------------------- */
+.campo-castillo {
+  position: absolute; left: 0; right: 0; top: 0; height: 52vh;
+  background: url(../arte/ui/fondo-batalla.webp) center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 78%); mask-image: linear-gradient(180deg, #000 42%, transparent 78%);
+}
+.campo-piedra {
+  position: absolute; left: 0; right: 0; top: 24vh; bottom: 0;
+  background: linear-gradient(180deg, rgba(5, 4, 13, .1), rgba(5, 4, 13, .45) 35%, rgba(5, 4, 13, .7)), url(../arte/ui/piedra.webp) center top / 420px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%); mask-image: linear-gradient(180deg, transparent, #000 22%);
+}
+.campo-arena { position: absolute; left: 0; right: 0; top: 30vh; bottom: 0; width: 100%; height: 70vh; object-fit: cover; opacity: .32; mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%); mask-image: linear-gradient(180deg, transparent, #000 30%); }
+#campo-fondo .campo-vineta { background: radial-gradient(ellipse at 50% 55%, transparent 45%, rgba(0, 0, 0, .7) 100%); }
+
+/* ---- Grilla de la pantalla ------------------------------------------------------------------ */
+.batalla.nueva {
+  max-width: none; padding: .45rem .7rem 0; column-gap: .8rem; row-gap: .2rem;
+  grid-template-columns: 7rem minmax(0, 1fr) 14.5rem;
+  grid-template-rows: auto minmax(0, 1fr) 2.4rem minmax(0, 1fr) auto;
+  grid-template-areas: "hud hud hud" "lado rival reg" "lado div reg" "lado propia reg" "mano mano mano";
+}
+.batalla.nueva .hud-fila { grid-area: hud; }
+.batalla.nueva .mesa-rival { grid-area: rival; align-self: end; }
+.batalla.nueva .divisor { grid-area: div; height: auto; }
+.batalla.nueva .mesa-propia { grid-area: propia; align-self: start; }
+/* Las mesas no ocupan toda la altura: arriba se tiene que ver el castillo */
+.batalla.nueva .mesa { height: min(100%, 10.5rem); min-height: 0; }
+.batalla.nueva .menu-lado { grid-area: lado; }
+.batalla.nueva .registro-combate { grid-area: reg; }
+.batalla.nueva .mano { grid-area: mano; padding-left: 12rem; padding-right: 12rem; }
+.batalla.nueva .hud-fila, .batalla.nueva .menu-lado, .batalla.nueva .registro-combate { position: relative; z-index: 3; }
+
+/* ---- HUD de los jugadores ------------------------------------------------------------------- */
+.hud-fila { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; min-width: 0; }
+.hud { display: flex; align-items: center; min-width: 0; }
+.hud-rival { flex-direction: row-reverse; }
+.hud .heroe { font-size: 16px; z-index: 1; margin: .3rem .1rem 0; }
+.hud-texto {
+  display: flex; flex-direction: column; gap: .18rem; min-width: 0; padding: .4rem 1.5rem .45rem 1.4rem; margin-left: -.8rem;
+  background: linear-gradient(90deg, rgba(8, 10, 22, .92), rgba(8, 10, 22, .75) 80%, transparent);
+  border-top: 1px solid rgba(214, 170, 82, .4); border-bottom: 1px solid rgba(214, 170, 82, .4);
+}
+.hud-rival .hud-texto { margin: 0 -.8rem 0 0; padding: .4rem 1.4rem .45rem 1.5rem; text-align: right; align-items: flex-end;
+  background: linear-gradient(270deg, rgba(8, 10, 22, .92), rgba(8, 10, 22, .75) 80%, transparent); }
+.hud-nombre { font-family: var(--fuente-epica, var(--fuente-titulo)); font-weight: 900; font-size: 1.15rem; color: #fff; text-shadow: 0 0 10px rgba(255, 210, 120, .5), 0 2px 3px #000;
+  max-width: 14rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-linea { display: flex; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 700; color: #f1e3c0; white-space: nowrap; }
+.hud-reino { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; font-size: .8rem;
+  background: radial-gradient(circle at 40% 30%, var(--c2), var(--c3)); box-shadow: 0 0 0 1px var(--c1), 0 0 6px var(--c1); }
+.hud-titulo { color: #ffd98a; font-style: italic; }
+.hud-datos { gap: .7rem; color: #d9e6ff; font-variant-numeric: tabular-nums; }
+.hud-fila .mano-rival { margin: .2rem 0 0; padding-left: .9em; }
+.hud-fila .mano-rival .dorso { font-size: 8px; }
+
+/* ---- Mesas de piedra ------------------------------------------------------------------------- */
+.batalla.nueva .mesa {
+  border: 2px solid rgba(196, 152, 74, .55); border-radius: 14px;
+  background: linear-gradient(180deg, rgba(22, 18, 14, .5), rgba(10, 8, 6, .72)), url(../arte/ui/piedra.webp) center / 300px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .7), inset 0 0 40px rgba(0, 0, 0, .75), 0 10px 26px rgba(0, 0, 0, .6);
+}
+.batalla.nueva .mesa-rival { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .7), inset 0 0 40px rgba(0, 0, 0, .75), inset 0 -30px 50px -36px rgba(255, 70, 90, .55), 0 10px 26px rgba(0, 0, 0, .6); }
+.batalla.nueva .mesa-propia { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .7), inset 0 0 40px rgba(0, 0, 0, .75), inset 0 30px 50px -36px rgba(80, 190, 255, .55), 0 10px 26px rgba(0, 0, 0, .6); }
+
+/* ---- Menú del costado ------------------------------------------------------------------------ */
+.menu-lado { align-self: center; display: flex; flex-direction: column; gap: .4rem; }
+.ml-boton {
+  position: relative; width: 6.8rem; height: 5rem; padding: 0; border: 0; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
+  background: url(../arte/ui/boton-lado.png) center / 100% 100% no-repeat;
+  color: #f4e6c4; font: 700 .85rem var(--fuente-titulo); text-shadow: 0 2px 3px #000; transition: transform .15s, filter .15s;
+}
+.ml-boton i { font-style: normal; font-size: 1.55rem; line-height: 1; filter: drop-shadow(0 2px 2px #000); }
+.ml-boton .ui-icono { width: 2.1rem; height: 1.8rem; object-fit: contain; filter: drop-shadow(0 2px 2px #000); }
+.ml-boton b { position: absolute; top: .35rem; right: .55rem; min-width: 1.4rem; padding: 0 .3rem; border-radius: 999px; font-size: .75rem;
+  color: #fff; background: #1d4fa8; border: 1px solid #8fc4ff; }
+button.ml-boton:hover:not(:disabled) { transform: translateX(3px); filter: brightness(1.25) drop-shadow(0 0 6px rgba(255, 200, 80, .7)); }
+.ml-boton:disabled { opacity: .45; cursor: default; }
+.ml-mazo { cursor: default; }
+.ml-fusion.activo { filter: brightness(1.2) drop-shadow(0 0 10px var(--magenta, #ff4fd8)); }
+.ml-boton.boton-chat-partida { position: relative; right: auto; top: auto; transform: none; border-radius: 0; box-shadow: none; }
+
+/* ---- Registro de combate --------------------------------------------------------------------- */
+.registro-combate {
+  align-self: center; width: 100%; aspect-ratio: 262 / 246; padding: 19% 7% 6%; overflow: hidden;
+  background: url(../arte/ui/registro.png) center / 100% 100% no-repeat; border-radius: 8px; box-shadow: 0 10px 24px rgba(0, 0, 0, .6);
+}
+.rg-titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.registro-combate ul { list-style: none; margin: 0; padding: .15rem .35rem; height: 100%; overflow: hidden; display: flex; flex-direction: column;
+  border-radius: 6px; background: rgba(6, 5, 10, .55); }
+.registro-combate li { display: flex; align-items: center; gap: .45rem; padding: .3rem .1rem; font-size: .78rem; line-height: 1.2; color: #fff3d6; text-shadow: 0 1px 2px #000;
+  border-bottom: 1px solid rgba(214, 170, 82, .18); animation: rg-entra .3s ease-out; }
+.registro-combate li i { font-style: normal; font-size: 1rem; flex: none; }
+.registro-combate li.rg-rival span { color: #ffc2c2; }
+.registro-combate li.rg-vacio { opacity: .6; font-style: italic; border: 0; }
+@keyframes rg-entra { from { opacity: 0; transform: translateX(8px); } }
+
+/* ---- Orbe de maná ---------------------------------------------------------------------------- */
+.orbe-mana { position: absolute; left: .4rem; bottom: .5rem; z-index: 5; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.orbe { width: 8.4rem; aspect-ratio: 248 / 234; display: grid; place-items: center; background: url(../arte/ui/orbe.png) center / contain no-repeat;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .7)); }
+.orbe-num { padding-top: .5rem; font: 900 2.3rem/1 var(--fuente-titulo); color: #fff; text-shadow: 0 0 12px #3ab0ff, 0 2px 3px #000; }
+.orbe-num small { font-size: .5em; opacity: .85; }
+.cristales-barra { display: flex; gap: .06rem; margin-top: -.3rem; }
+.cm { width: 1.05rem; height: 1.07rem; background: url(../arte/ui/cristal-vacio.png) center / contain no-repeat; }
+.cm.lleno { background-image: url(../arte/ui/cristal-lleno.png); filter: drop-shadow(0 0 4px #3ab0ff); }
+.cm.bloqueado { opacity: .3; }
+
+/* ---- Medallón de terminar turno -------------------------------------------------------------- */
+.turno-medallon {
+  position: absolute; right: .6rem; bottom: .7rem; z-index: 5; width: 11rem; aspect-ratio: 296 / 199; padding: 0; border: 0; cursor: pointer;
+  background: url(../arte/ui/boton-turno.png) center / contain no-repeat; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .7)); transition: transform .15s, filter .2s;
+}
+.turno-medallon span { display: block; padding-top: 24%; font: 900 1.12rem/1.05 var(--fuente-titulo); color: #fff6dc; text-shadow: 0 2px 3px #000, 0 0 10px rgba(255, 120, 60, .8); }
+.turno-medallon:hover:not(:disabled) { transform: scale(1.05); }
+.turno-medallon:disabled { cursor: default; filter: grayscale(.75) brightness(.6) drop-shadow(0 6px 12px rgba(0, 0, 0, .7)); }
+.batalla.mi-turno .turno-medallon { animation: medallon-llama 1.8s ease-in-out infinite; }
+@keyframes medallon-llama { 50% { filter: drop-shadow(0 0 18px rgba(255, 170, 40, .95)) brightness(1.12); } }
+.liviano .batalla.mi-turno .turno-medallon { animation: none; filter: drop-shadow(0 0 10px rgba(255, 170, 40, .9)); }
+
+/* ---- Pantallas medianas: sin registro --------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .batalla.nueva { grid-template-columns: 6rem minmax(0, 1fr); grid-template-areas: "hud hud" "lado rival" "lado div" "lado propia" "mano mano"; }
+  .batalla.nueva .registro-combate { display: none; }
+  .ml-boton { width: 5.8rem; height: 4.3rem; font-size: .75rem; }
+}
+
+/* ---- Celular ---------------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .batalla.nueva {
+    padding: max(.25rem, env(safe-area-inset-top, 0px)) .3rem 0; column-gap: 0;
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    grid-template-areas: "hud" "rival" "div" "propia" "mano";
+  }
+  .batalla.nueva .mano { padding-left: .3rem; padding-right: .3rem; }
+  .hud-fila { gap: .3rem; }
+  .hud .heroe { font-size: 9.5px; }
+  .hud-texto, .hud-rival .hud-texto { padding: .2rem .7rem .25rem .9rem; gap: .08rem; }
+  .hud-rival .hud-texto { padding: .2rem .9rem .25rem .7rem; }
+  .hud-nombre { font-size: .8rem; max-width: 6.5rem; }
+  .hud-linea { font-size: .65rem; gap: .2rem; }
+  .hud-reino { width: 1.05rem; height: 1.05rem; font-size: .6rem; }
+  .hud-titulo { display: none; }
+  .hud-datos { gap: .35rem; }
+  .hud-fila .mano-rival { display: none; }
+
+  .batalla.nueva .menu-lado { grid-area: div; flex-direction: row; justify-self: start; align-self: center; gap: .15rem; }
+  .ml-boton { width: 2.5rem; height: 2.1rem; gap: 0; }
+  .ml-boton span { display: none; }
+  .ml-boton i { font-size: .95rem; }
+  .ml-boton .ui-icono { width: 1.3rem; height: 1.1rem; }
+  .ml-boton b { top: -.35rem; right: -.25rem; min-width: 1rem; font-size: .58rem; padding: 0 .2rem; }
+  .ml-mazo { display: none; }
+
+  .turno-medallon { position: relative; right: auto; bottom: auto; grid-area: div; justify-self: end; align-self: center; width: 5.6rem; }
+  .turno-medallon span { padding-top: 22%; font-size: .6rem; }
+
+  .orbe-mana { left: .15rem; bottom: 8.1rem; }
+  .orbe { width: 3.6rem; }
+  .orbe-num { padding-top: .2rem; font-size: 1.05rem; }
+  .cristales-barra { display: none; }
+  .batalla.nueva .divisor .reloj-turno { margin: 0 auto; }
+}

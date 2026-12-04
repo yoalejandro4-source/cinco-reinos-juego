@@ -112,21 +112,7 @@
     </div>`;
   }
 
-  function htmlMana(p) {
-    const cristales = Array.from({ length: M.REGLAS.manaMaximo }, (_, i) => {
-      const clase = i < p.mana ? 'lleno' : (i < p.manaMax ? 'usado' : '');
-      return `<span class="cristal ${clase}"></span>`;
-    }).join('');
-    return `<div class="mana" title="Maná"><div class="cristales">${cristales}</div><span class="mana-num">${p.mana}/${p.manaMax}</span></div>`;
-  }
-
   const chipReino = (id, texto) => `<span class="chip" style="${estiloReino(id)}">${D.REINOS[id].icono} ${texto}</span>`;
-
-  function infoJugador(p) {
-    const titulo = apariencia(p.idx).titulo;
-    return `<div class="info-jugador"><div class="nombre">${p.nombre}</div>${titulo ? `<div class="titulo-jugador">${titulo}</div>` : ''}
-      <div class="reinos-mini">${p.reinos.map((r) => chipReino(r, D.REINOS[r].corto)).join('')}</div></div>`;
-  }
 
   // ---- Pantallas --------------------------------------------------------------
   // Portada: la ilustración del menú con sus botones convertidos en botones reales.
@@ -136,18 +122,13 @@
     return `<div class="pantalla portada">
       <div class="portada-fondo" aria-hidden="true"></div>
       <div class="portada-escena">
-        <img class="portada-imagen" src="arte/portada.webp" alt="Guerra de los Cinco Reinos" draggable="false">
-        ${portadaAnimada() ? `<video class="portada-video" src="videos/${esLiviano() ? 'portada-720' : 'portada'}.mp4" muted loop autoplay playsinline disablepictureinpicture disableremoteplayback preload="auto"
-          aria-hidden="true" onplaying="this.classList.add('lista')"></video>` : ''}
-        <div class="portada-luz fuego" aria-hidden="true"></div>
-        <div class="portada-luz hielo" aria-hidden="true"></div>
-        <div class="portada-luz arcano" aria-hidden="true"></div>
-        <div class="portada-subtitulo">Juego de cartas &nbsp;·&nbsp; Fusioná, conquistá, reiná</div>
+        <img class="portada-imagen" src="arte/ui/portada.webp" alt="Guerra de los Cinco Reinos" draggable="false">
+        ${portadaAnimada() ? '<div class="portada-luz cristal" aria-hidden="true"></div><div class="portada-luz luna" aria-hidden="true"></div>' : ''}
         <button class="portada-boton jugar" data-accion="ir" data-destino="elegir" aria-label="Jugar contra la IA"></button>
         <button class="portada-boton cartas" data-accion="ir" data-destino="coleccion" aria-label="Cartas y fusiones"></button>
         <button class="portada-boton ayuda" data-accion="ir" data-destino="ayuda" aria-label="Cómo se juega"></button>
       </div>
-      <p class="version portada-version">v0.8.3</p>
+      <p class="version portada-version">v0.9.0</p>
     </div>`;
   }
 
@@ -255,6 +236,48 @@
     </div>`;
   }
 
+  // HUD de cada jugador (arriba): retrato, nombre, reinos y cuántas cartas le quedan.
+  function hudJugador(p, lado, objetivo) {
+    const titulo = apariencia(p.idx).titulo;
+    const reinos = p.reinos.map((r) => `<span class="hud-reino" style="${estiloReino(r)}" title="${D.REINOS[r].nombre}">${D.REINOS[r].icono}</span>`).join('');
+    const extra = lado === 'rival' ? `<span title="Maná del rival">💧 ${p.mana}/${p.manaMax}</span>` : '';
+    return `<div class="hud hud-${lado}">
+      ${htmlHeroe(p, { objetivo })}
+      <div class="hud-texto">
+        <div class="hud-nombre">${p.nombre}</div>
+        <div class="hud-linea">${reinos}${titulo ? `<span class="hud-titulo">${titulo}</span>` : ''}</div>
+        <div class="hud-linea hud-datos"><span title="Cartas en el mazo">🂠 ${p.mazo.length}</span><span title="Cartas en la mano">✋ ${p.mano.length}</span>${extra}</div>
+      </div>
+    </div>`;
+  }
+
+  // Orbe de maná abajo a la izquierda, con la barra de cristales.
+  function orbeMana(p) {
+    const cristales = Array.from({ length: M.REGLAS.manaMaximo }, (_, i) => {
+      const clase = i < p.mana ? 'lleno' : (i < p.manaMax ? 'usado' : 'bloqueado');
+      return `<i class="cm ${clase}"></i>`;
+    }).join('');
+    return `<div class="orbe-mana" title="Maná: ${p.mana} de ${p.manaMax}">
+      <div class="orbe"><span class="orbe-num">${p.mana}<small>/${p.manaMax}</small></span></div>
+      <div class="cristales-barra">${cristales}</div>
+    </div>`;
+  }
+
+  // Menú del costado izquierdo: mazo, fusión, rendirse, chat y opciones.
+  function menuLado(s, v, miTurno) {
+    const yo = s.jugadores[0];
+    const salir = v.espectador ? '<button class="ml-boton" data-accion="dejar-mirar"><i>👁️</i><span>Salir</span></button>'
+      : (s.ganador === null ? '<button class="ml-boton" data-accion="rendirse" title="Rendirse (tenés 15 segundos para cancelar)"><i>🏳️</i><span>Rendirse</span></button>'
+        : '<button class="ml-boton" data-accion="ir" data-destino="inicio"><i>🏰</i><span>Menú</span></button>');
+    return `<nav class="menu-lado" aria-label="Menú de la partida">
+      <div class="ml-boton ml-mazo" title="Cartas que te quedan en el mazo"><img class="ui-icono" src="arte/ui/icono-mazo.png" alt=""><span>Mazo</span><b>${yo.mazo.length}</b></div>
+      <button class="ml-boton ml-fusion ${v.modoFusion ? 'activo' : ''}" data-accion="fusion-modo" ${miTurno ? '' : 'disabled'}><i>⚗️</i><span>Fusión</span></button>
+      ${salir}
+      ${v.online ? '<button class="ml-boton boton-chat-partida" data-accion="chat-partida" aria-label="Chat de la partida"><i>💬</i><span>Chat</span><span class="bcp-punto"></span></button>' : ''}
+      <button class="ml-boton ml-opciones" data-accion="ajustes" aria-label="Opciones"><img class="ui-icono" src="arte/ui/icono-opciones.png" alt=""><span>Opciones</span></button>
+    </nav>`;
+  }
+
   function pantallaBatalla(s, v) {
     const yo = s.jugadores[0];
     const el = s.jugadores[1];
@@ -276,32 +299,19 @@
     }).join('');
     const dorsos = el.mano.map(() => `<div class="dorso dorso-reino-${el.reinos[0]}"></div>`).join('');
 
-    return `<div class="batalla ${miTurno ? 'mi-turno' : 'turno-rival'}">
-      <div class="fila-info rival">
-        ${htmlHeroe(el, { objetivo: esObjetivo({ jIdx: 1, heroe: true }) })}
-        ${infoJugador(el)}
-        <div class="mano-rival">${dorsos}</div>
-        ${htmlMana(el)}
-        <div class="mazo" title="Cartas en el mazo">🃏 ${el.mazo.length}</div>
+    return `<div class="batalla nueva ${miTurno ? 'mi-turno' : 'turno-rival'}">
+      <div class="hud-fila">
+        ${hudJugador(yo, 'propio', esObjetivo({ jIdx: 0, heroe: true }))}
+        <div class="mano-rival" title="Cartas en la mano del rival">${dorsos}</div>
+        ${hudJugador(el, 'rival', esObjetivo({ jIdx: 1, heroe: true }))}
       </div>
       <div class="mesa mesa-rival">${fichas(el)}</div>
-      <div class="divisor"><div class="linea"></div>
-        ${v.espectador ? '<button class="salir" data-accion="dejar-mirar">👁️ Dejar de mirar</button>'
-          : (s.ganador === null ? '<button class="salir" data-accion="rendirse" title="Rendirse (tenés 15 segundos para cancelar)">🏳️ Rendirse</button>'
-            : '<button class="salir" data-accion="ir" data-destino="inicio">← Menú</button>')}
-        ${v.online ? '<button class="boton-chat-partida" data-accion="chat-partida" aria-label="Chat de la partida">💬<span class="bcp-punto"></span></button>' : ''}
-        ${htmlBotonAudio('en-divisor')}
-        ${raiz.RelojTurno ? raiz.RelojTurno.html() : ''}
-        <button class="boton boton-turno" data-accion="terminar" ${miTurno ? '' : 'disabled'}>${miTurno ? 'Terminar turno' : 'Turno rival…'}</button>
-      </div>
+      <div class="divisor"><div class="linea"></div>${raiz.RelojTurno ? raiz.RelojTurno.html() : ''}</div>
       <div class="mesa mesa-propia">${fichas(yo)}</div>
-      <div class="fila-info propia">
-        ${htmlHeroe(yo, { objetivo: esObjetivo({ jIdx: 0, heroe: true }) })}
-        ${infoJugador(yo)}
-        ${htmlMana(yo)}
-        <button class="boton boton-fusion ${v.modoFusion ? 'activo' : ''}" data-accion="fusion-modo" ${miTurno ? '' : 'disabled'}>⚗️ Fusión</button>
-        <div class="mazo" title="Cartas en el mazo"><span class="dorso-carta mini dorso-${apariencia(0).dorso || 'clasico'}"></span> ${yo.mazo.length}</div>
-      </div>
+      ${menuLado(s, v, miTurno)}
+      ${raiz.Registro ? raiz.Registro.html() : ''}
+      ${orbeMana(yo)}
+      <button class="turno-medallon" data-accion="terminar" ${miTurno ? '' : 'disabled'}><span>${miTurno ? 'Terminar<br>turno' : 'Turno<br>rival…'}</span></button>
       ${v.modoFusion ? panelFusion(s, v) : ''}
       <div class="mano">${mano}</div>
       ${s.ganador !== null ? overlayFin(s, v.premio) : ''}
@@ -316,22 +326,21 @@
     return `<button class="boton-audio ${clase || ''}" data-accion="ajustes" title="Ajustes (${TITULO_AUDIO[modo]})" aria-label="Ajustes">⚙️</button>`;
   }
 
-  // Fondo animado de la batalla: video del reino de cada jugador (la ilustración queda de respaldo).
-  // Se dibuja una sola vez por partida, fuera de #app, para que los videos no se reinicien.
+  // Fondo de la batalla: el castillo de la interfaz arriba y la mesa de piedra abajo.
+  // Se dibuja una sola vez por partida, fuera de #app.
   const arenaDe = (s, j) => apariencia(j).arena || s.jugadores[j].reinos[0];
 
   function claveCampo(s) {
     return `${arenaDe(s, 1)}|${arenaDe(s, 0)}`;
   }
 
-  // En modo liviano el fondo de la batalla queda quieto (dos videos a la vez traban el celular).
-  const esLiviano = () => document.documentElement.classList.contains('liviano');
-
-  function htmlCampoFondo(s) {
-    const video = (reino) => (esLiviano() ? ''
-      : `<video class="campo-video" src="videos/${reino}.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>`);
-    const mitad = (lado, reino) => `<div class="campo-mitad ${lado}" style="background-image:${arteReino(reino)}">${video(reino)}</div>`;
-    return `${mitad('rival', arenaDe(s, 1))}${mitad('propia', arenaDe(s, 0))}<div class="campo-vineta"></div>`;
+  // Si compraste una arena en la tienda, su video se ve suave sobre la piedra (no en modo liviano).
+  function htmlCampoFondo() {
+    const arena = apariencia(0).arena;
+    const liviano = document.documentElement.classList.contains('liviano');
+    const video = arena && !liviano
+      ? `<video class="campo-arena" src="videos/${arena}.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>` : '';
+    return `<div class="campo-castillo"></div><div class="campo-piedra"></div>${video}<div class="campo-vineta"></div>`;
   }
 
   function pantallaColeccion(tab) {

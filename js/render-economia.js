@@ -35,20 +35,43 @@
     return a.avatar ? `<span class="${clase} ${marco} con-img"><img src="arte/${a.avatar}.webp" alt=""></span>` : `<span class="${clase} ${marco}">⚔️</span>`;
   }
 
+  // Nivel: uno cada VICTORIAS_POR_NIVEL victorias (contra la IA, aventura u online).
+  const VICTORIAS_POR_NIVEL = 5;
+  function nivelDe(p) {
+    const total = ((p.estadisticas || {}).victorias || 0) + ((p.pvp || {}).victorias || 0);
+    return { nivel: 1 + Math.floor(total / VICTORIAS_POR_NIVEL), avance: (total % VICTORIAS_POR_NIVEL) / VICTORIAS_POR_NIVEL, faltan: VICTORIAS_POR_NIVEL - (total % VICTORIAS_POR_NIVEL) };
+  }
+
+  const ICONO = (nombre) => `<img class="ui-icono" src="arte/ui/${nombre}.png" alt="" draggable="false">`;
+
   function barraPerfil(p) {
     const titulo = ap(p).titulo;
+    const n = nivelDe(p);
     return `<div class="barra-perfil">
       <button class="bp-jugador" data-accion="ir" data-destino="perfil" title="Tu perfil">
-        ${avatarHtml(p, 'bp-avatar')}<span class="bp-texto"><span class="bp-nombre">${esc(p.nombre)}</span>${titulo ? `<span class="bp-titulo">${esc(titulo)}</span>` : ''}</span>
+        ${avatarHtml(p, 'bp-avatar')}
+        <span class="bp-texto"><span class="bp-nombre">${esc(p.nombre)}</span>
+          <span class="bp-nivel">⭐ Nivel ${n.nivel}${titulo ? ` · ${esc(titulo)}` : ''}</span>
+          <span class="bp-xp" style="--p:${n.avance.toFixed(2)}" title="Te faltan ${n.faltan} victorias para el nivel ${n.nivel + 1}"></span></span>
       </button>
-      ${monedas(p)}
-      <nav class="bp-menu">
-        <button class="bp-boton tienda" data-accion="ir" data-destino="tienda">🛒 Tienda</button>
-        <button class="bp-boton mazo" data-accion="ir" data-destino="mazo">🃏 Mi mazo</button>
-        <button class="bp-boton aventura" data-accion="ir" data-destino="aventura">🗺️ Aventura</button>
-        <button class="bp-boton online" data-accion="ir" data-destino="online">🏟️ Online</button>
-      </nav>
-    </div>`;
+      <div class="bp-monedas">
+        <span class="bp-moneda" title="Oro"><img src="arte/ui/moneda.png" alt=""><b>${p.oro}</b><button class="bp-mas" data-accion="ir" data-destino="tienda" aria-label="Conseguir más oro">+</button></span>
+        <span class="bp-moneda gemas" title="Gemas"><img src="arte/ui/gema.png" alt=""><b>${p.gemas}</b><button class="bp-mas" data-accion="ir" data-destino="tienda" aria-label="Conseguir más gemas">+</button></span>
+        <span class="bp-moneda esencia" title="Esencia (de cartas repetidas)"><i>✨</i><b>${p.esencia}</b></span>
+      </div>
+      <button class="bp-ajustes" data-accion="ajustes" aria-label="Ajustes" title="Ajustes">${ICONO('icono-ajustes')}</button>
+    </div>
+    <nav class="menu-inferior" aria-label="Menú">
+      <div class="mi-grupo">
+        <button class="mi-boton" data-accion="ir" data-destino="tienda">${ICONO('icono-tienda')}<span>Tienda</span></button>
+        <button class="mi-boton" data-accion="ir" data-destino="mazo">${ICONO('icono-mazo')}<span>Mi mazo</span></button>
+        <button class="mi-boton" data-accion="ir" data-destino="aventura">${ICONO('icono-mision')}<span>Aventura</span></button>
+      </div>
+      <div class="mi-grupo">
+        <button class="mi-boton" data-accion="ir" data-destino="online">${ICONO('icono-online')}<span>Online</span></button>
+        <button class="mi-boton" data-accion="ajustes-salir">${ICONO('icono-salir')}<span>Salir</span></button>
+      </div>
+    </nav>`;
   }
 
   // ---- Elegir: jugar con el mazo propio ---------------------------------------------------
@@ -251,5 +274,5 @@
     </div>`;
   }
 
-  raiz.RenderEconomia = Object.freeze({ barraPerfil, monedas, panelMiMazo, pantallaTienda, apertura, pantallaColeccion, pantallaMazo, pantallaPerfil });
+  raiz.RenderEconomia = Object.freeze({ barraPerfil, nivelDe, monedas, panelMiMazo, pantallaTienda, apertura, pantallaColeccion, pantallaMazo, pantallaPerfil });
 })(this);
