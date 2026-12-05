@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guerra de los Cinco Reinos — Juego de cartas</title>
+<meta name="description" content="Juego de cartas de fantasía: cinco reinos en guerra, partidas rápidas contra la IA o en línea. Gratis para Android y PC.">
+<meta property="og:title" content="Guerra de los Cinco Reinos">
+<meta property="og:description" content="Elegí tu reino, armá tu mazo y conquistá. Gratis para Android, PC y navegador.">
+<meta property="og:image" content="media/portada.webp">
+<link rel="icon" href="media/icono.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="barra">
+  <a class="marca" href="#inicio"><img src="media/icono.png" alt=""> Cinco Reinos</a>
+  <nav aria-label="Secciones">
+    <a href="#reinos">Reinos</a>
+    <a href="#legendarias">Legendarias</a>
+    <a href="#como">Cómo se juega</a>
+    <a class="boton chico" href="#descargar">Jugar gratis</a>
+  </nav>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div class="hero-mosaico" aria-hidden="true">
+    <video src="media/hielo.mp4" poster="media/hielo.jpg" autoplay muted loop playsinline></video>
+    <video src="media/fuego.mp4" poster="media/fuego.jpg" autoplay muted loop playsinline></video>
+    <video src="media/arcano.mp4" poster="media/arcano.jpg" autoplay muted loop playsinline></video>
+    <video src="media/bosque.mp4" poster="media/bosque.jpg" autoplay muted loop playsinline></video>
+    <video src="media/corona.mp4" poster="media/corona.jpg" autoplay muted loop playsinline></video>
+  </div>
+  <div class="hero-velo"></div>
+  <div class="hero-texto">
+    <p class="etiqueta">Juego de cartas de fantasía</p>
+    <h1>Guerra de los<br><span>Cinco Reinos</span></h1>
+    <p class="bajada">Elegí tu reino, armá tu mazo y llevá a tus héroes a la batalla. Partidas rápidas contra la IA o contra otros jugadores en línea.</p>
+    <div class="acciones">
+      <a class="boton" href="../">▶ Jugar en el navegador</a>
+      <a class="boton secundario" href="#descargar">Descargar</a>
+    </div>
+  </div>
+</section>
+
+<section id="reinos" class="seccion">
+  <h2>Cinco reinos, cinco formas de pelear</h2>
+  <p class="intro">Cada reino tiene su propio estilo. Elegí el que va con vos… o mezclá dos y fusioná sus cartas.</p>
+  <div class="reinos">
+    <article class="reino" style="--c1:#7af4ff;--c2:#1677ff">
+      <video src="media/hielo.mp4" poster="media/hielo.jpg" autoplay muted loop playsinline></video>
+      <div class="reino-texto"><h3>❄️ Reino del Hielo</h3><p class="lema">“El invierno no perdona.”</p><p>Congela enemigos y levanta murallas.</p></div>
+    </article>
+    <article class="reino" style="--c1:#ffb02e;--c2:#ff2a1a">
+      <video src="media/fuego.mp4" poster="media/fuego.jpg" autoplay muted loop playsinline></video>
+      <div class="reino-texto"><h3>🔥 Reino del Fuego</h3><p class="lema">“Todo arde al final.”</p><p>Ataques veloces y daño directo.</p></div>
+    </article>
+    <article class="reino" style="--c1:#ea85ff;--c2:#7a1cff">
+      <video src="media/arcano.mp4" poster="media/arcano.jpg" autoplay muted loop playsinline></video>
+      <div class="reino-texto"><h3>🔮 Reino Arcano</h3><p class="lema">“El poder está en el conocimiento.”</p><p>Magia, robar cartas y maná extra.</p></div>
+    </article>
+    <article class="reino" style="--c1:#2bff88;--c2:#05864a">
+      <video src="media/bosque.mp4" poster="media/bosque.jpg" autoplay muted loop playsinline></video>
+      <div class="reino-texto"><h3>🌳 Reino del Bosque</h3><p class="lema">“La vida siempre vuelve.”</p><p>Bestias enormes, regeneración y curación.</p></div>
+    </article>
+    <article class="reino" style="--c1:#ffd84a;--c2:#d26a00">
+      <video src="media/corona.mp4" poster="media/corona.jpg" autoplay muted loop playsinline></video>
+      <div class="reino-texto"><h3>👑 Reino de la Corona</h3><p class="lema">“Por el rey y por la gloria.”</p><p>Humanos con escudos y ejércitos que se potencian.</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="legendarias" class="seccion oscura">
+  <h2>Las cartas legendarias</h2>
+  <p class="intro">Una por reino. Cuando bajan a la mesa, cambian la partida.</p>
+  <div class="cartas">
+    <figure class="carta" style="--c:#7af4ff"><img src="media/h8.webp" alt="Ymir, Señora del Invierno" loading="lazy"><figcaption><b>Ymir</b>Señora del Invierno</figcaption></figure>
+    <figure class="carta" style="--c:#ffb02e"><img src="media/f8.webp" alt="Ignis, Dragón del Apocalipsis" loading="lazy"><figcaption><b>Ignis</b>Dragón del Apocalipsis</figcaption></figure>
+    <figure class="carta" style="--c:#ea85ff"><img src="media/a8.webp" alt="Nyx, Devoradora de Estrellas" loading="lazy"><figcaption><b>Nyx</b>Devoradora de Estrellas</figcaption></figure>
+    <figure class="carta" style="--c:#2bff88"><img src="media/b8.webp" alt="Sylvara, Reina del Bosque" loading="lazy"><figcaption><b>Sylvara</b>Reina del Bosque</figcaption></figure>
+    <figure class="carta" style="--c:#ffd84a"><img src="media/c8.webp" alt="Rey Aldric el Invicto" loading="lazy"><figcaption><b>Aldric</b>el Invicto</figcaption></figure>
+  </div>
+</section>
+
+<section id="como" class="seccion">
+  <h2>Cómo se juega</h2>
+  <div class="pasos">
+    <div class="paso"><span>1</span><h3>Elegí tu reino</h3><p>Cada reino trae su mazo y su héroe. Probalos todos.</p></div>
+    <div class="paso"><span>2</span><h3>Usá tu maná</h3><p>Cada turno tenés más maná para bajar unidades y lanzar hechizos.</p></div>
+    <div class="paso"><span>3</span><h3>Atacá y defendé</h3><p>Guardia, Escudo, Helada, Veloz… cada habilidad cuenta.</p></div>
+    <div class="paso"><span>4</span><h3>Fusioná cartas</h3><p>Combiná cartas de dos reinos y creá unidades nuevas.</p></div>
+  </div>
+  <ul class="destacados">
+    <li>⚔️ Partidas de 5 a 10 minutos</li>
+    <li>🤖 IA para practicar cuando quieras</li>
+    <li>🌐 Modo en línea contra otros jugadores</li>
+    <li>🎁 Cofres, misiones y logros</li>
+    <li>📱 Funciona en celular y en la compu</li>
+    <li>💸 Gratis</li>
+  </ul>
+</section>
+
+<section id="descargar" class="seccion oscura">
+  <h2>Jugá ahora, gratis</h2>
+  <div class="descargas">
+    <a class="descarga" href="https://github.com/yoalejandro4-source/cinco-reinos-juego/releases/latest/download/CincoReinos.apk">
+      <span class="icono">📱</span><b>Android</b><small>Bajá la APK e instalala</small>
+    </a>
+    <a class="descarga" href="https://github.com/yoalejandro4-source/cinco-reinos-juego/releases/latest/download/CincoReinos-PC.zip">
+      <span class="icono">💻</span><b>PC</b><small>Descomprimí y abrí el juego</small>
+    </a>
+    <a class="descarga" href="../">
+      <span class="icono">🌐</span><b>Navegador</b><small>Sin instalar nada</small>
+    </a>
+  </div>
+  <p class="nota">En Android puede que te pida permitir “instalar apps de origen desconocido”. Es normal para juegos que no vienen de la tienda.</p>
+</section>
+
+</main>
+
+<footer class="pie">
+  <p>Guerra de los Cinco Reinos · Arte creado con IA · Música y sonidos CC0</p>
+</footer>
+
+</body>
+</html>
