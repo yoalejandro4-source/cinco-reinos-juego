@@ -128,7 +128,7 @@
         <button class="portada-boton cartas" data-accion="ir" data-destino="coleccion" aria-label="Cartas y fusiones"></button>
         <button class="portada-boton ayuda" data-accion="ir" data-destino="ayuda" aria-label="Cómo se juega"></button>
       </div>
-      <p class="version portada-version">v0.9.0</p>
+      <p class="version portada-version">v0.9.1</p>
     </div>`;
   }
 
@@ -236,7 +236,7 @@
     </div>`;
   }
 
-  // HUD de cada jugador (arriba): retrato, nombre, reinos y cuántas cartas le quedan.
+  // HUD de cada jugador (el rival arriba, vos abajo junto a tu mesa): retrato, nombre, reinos y cuántas cartas le quedan.
   function hudJugador(p, lado, objetivo) {
     const titulo = apariencia(p.idx).titulo;
     const reinos = p.reinos.map((r) => `<span class="hud-reino" style="${estiloReino(r)}" title="${D.REINOS[r].nombre}">${D.REINOS[r].icono}</span>`).join('');
@@ -301,13 +301,13 @@
 
     return `<div class="batalla nueva ${miTurno ? 'mi-turno' : 'turno-rival'}">
       <div class="hud-fila">
-        ${hudJugador(yo, 'propio', esObjetivo({ jIdx: 0, heroe: true }))}
         <div class="mano-rival" title="Cartas en la mano del rival">${dorsos}</div>
         ${hudJugador(el, 'rival', esObjetivo({ jIdx: 1, heroe: true }))}
       </div>
       <div class="mesa mesa-rival">${fichas(el)}</div>
       <div class="divisor"><div class="linea"></div>${raiz.RelojTurno ? raiz.RelojTurno.html() : ''}</div>
       <div class="mesa mesa-propia">${fichas(yo)}</div>
+      <div class="hud-fila hud-fila-propia">${hudJugador(yo, 'propio', esObjetivo({ jIdx: 0, heroe: true }))}</div>
       ${menuLado(s, v, miTurno)}
       ${raiz.Registro ? raiz.Registro.html() : ''}
       ${orbeMana(yo)}
@@ -334,13 +334,23 @@
     return `${arenaDe(s, 1)}|${arenaDe(s, 0)}`;
   }
 
-  // Si compraste una arena en la tienda, su video se ve suave sobre la piedra (no en modo liviano).
-  function htmlCampoFondo() {
+  // Cada reino tiene 4 escenarios de batalla (arte/fondos/<reino>-<n>.webp); se elige uno al azar
+  // cada vez que se dibuja el fondo. Se usa el reino (o la arena comprada) del jugador.
+  const ESCENARIOS_POR_REINO = 4;
+  function urlEscenario(s) {
+    const elegido = s ? arenaDe(s, 0) : null;
+    const reino = D.REINOS[elegido] ? elegido : (s && s.jugadores[0].reinos[0]) || 'corona';
+    const n = 1 + Math.floor(Math.random() * ESCENARIOS_POR_REINO);
+    return `arte/fondos/${reino}-${n}.webp`;
+  }
+
+  // Si compraste una arena en la tienda, su video se ve suave sobre el escenario (no en modo liviano).
+  function htmlCampoFondo(s) {
     const arena = apariencia(0).arena;
     const liviano = document.documentElement.classList.contains('liviano');
     const video = arena && !liviano
       ? `<video class="campo-arena" src="videos/${arena}.mp4" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>` : '';
-    return `<div class="campo-castillo"></div><div class="campo-piedra"></div>${video}<div class="campo-vineta"></div>`;
+    return `<div class="campo-escenario" style="background-image:url(${urlEscenario(s)})"></div>${video}<div class="campo-vineta"></div>`;
   }
 
   function pantallaColeccion(tab) {

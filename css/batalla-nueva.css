@@ -1,16 +1,15 @@
 /* Batalla con la interfaz nueva (diciembre): castillo arriba, mesa de piedra, menú al costado,
  * registro de combate, orbe de maná y medallón de "Terminar turno". Gana sobre batalla.css y epico.css. */
 
-/* ---- Fondo: castillo arriba y piedra abajo -------------------------------------------------- */
-.campo-castillo {
-  position: absolute; left: 0; right: 0; top: 0; height: 52vh;
-  background: url(../arte/ui/fondo-batalla.webp) center top / cover no-repeat;
-  -webkit-mask-image: linear-gradient(180deg, #000 42%, transparent 78%); mask-image: linear-gradient(180deg, #000 42%, transparent 78%);
+/* ---- Fondo: escenario del reino (arte de Vibes, uno de 4 por reino) ---------------------------- */
+.campo-escenario {
+  position: absolute; inset: 0;
+  background-position: center 62%; background-size: cover; background-repeat: no-repeat;
 }
-.campo-piedra {
-  position: absolute; left: 0; right: 0; top: 24vh; bottom: 0;
-  background: linear-gradient(180deg, rgba(5, 4, 13, .1), rgba(5, 4, 13, .45) 35%, rgba(5, 4, 13, .7)), url(../arte/ui/piedra.webp) center top / 420px;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%); mask-image: linear-gradient(180deg, transparent, #000 22%);
+/* Velo para que las cartas se lean bien encima del escenario */
+.campo-escenario::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5, 4, 13, .25), rgba(5, 4, 13, .5) 45%, rgba(5, 4, 13, .62));
 }
 .campo-arena { position: absolute; left: 0; right: 0; top: 30vh; bottom: 0; width: 100%; height: 70vh; object-fit: cover; opacity: .32; mix-blend-mode: screen;
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%); mask-image: linear-gradient(180deg, transparent, #000 30%); }
@@ -20,10 +19,12 @@
 .batalla.nueva {
   max-width: none; padding: .45rem .7rem 0; column-gap: .8rem; row-gap: .2rem;
   grid-template-columns: 7rem minmax(0, 1fr) 14.5rem;
-  grid-template-rows: auto minmax(0, 1fr) 2.4rem minmax(0, 1fr) auto;
-  grid-template-areas: "hud hud hud" "lado rival reg" "lado div reg" "lado propia reg" "mano mano mano";
+  grid-template-rows: auto minmax(0, 1fr) 2.4rem minmax(0, 1fr) auto auto;
+  grid-template-areas: "hud hud hud" "lado rival reg" "lado div reg" "lado propia reg" "lado yo reg" "mano mano mano";
 }
 .batalla.nueva .hud-fila { grid-area: hud; }
+/* Tu perfil va de tu lado: abajo, pegado a tu mesa */
+.batalla.nueva .hud-fila-propia { grid-area: yo; justify-content: flex-start; margin-top: .25rem; }
 .batalla.nueva .mesa-rival { grid-area: rival; align-self: end; }
 .batalla.nueva .divisor { grid-area: div; height: auto; }
 .batalla.nueva .mesa-propia { grid-area: propia; align-self: start; }
@@ -123,7 +124,7 @@ button.ml-boton:hover:not(:disabled) { transform: translateX(3px); filter: brigh
 
 /* ---- Pantallas medianas: sin registro --------------------------------------------------------- */
 @media (max-width: 1100px) {
-  .batalla.nueva { grid-template-columns: 6rem minmax(0, 1fr); grid-template-areas: "hud hud" "lado rival" "lado div" "lado propia" "mano mano"; }
+  .batalla.nueva { grid-template-columns: 6rem minmax(0, 1fr); grid-template-areas: "hud hud" "lado rival" "lado div" "lado propia" "lado yo" "mano mano"; }
   .batalla.nueva .registro-combate { display: none; }
   .ml-boton { width: 5.8rem; height: 4.3rem; font-size: .75rem; }
 }
@@ -132,8 +133,8 @@ button.ml-boton:hover:not(:disabled) { transform: translateX(3px); filter: brigh
 @media (max-width: 760px) {
   .batalla.nueva {
     padding: max(.25rem, env(safe-area-inset-top, 0px)) .3rem 0; column-gap: 0;
-    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
-    grid-template-areas: "hud" "rival" "div" "propia" "mano";
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "hud" "rival" "div" "propia" "yo" "mano";
   }
   .batalla.nueva .mano { padding-left: .3rem; padding-right: .3rem; }
   .hud-fila { gap: .3rem; }
@@ -146,6 +147,8 @@ button.ml-boton:hover:not(:disabled) { transform: translateX(3px); filter: brigh
   .hud-titulo { display: none; }
   .hud-datos { gap: .35rem; }
   .hud-fila .mano-rival { display: none; }
+  .hud-fila { justify-content: flex-end; }
+  .batalla.nueva .hud-fila-propia { justify-content: flex-start; margin-top: .15rem; padding-left: 3.9rem; }
 
   .batalla.nueva .menu-lado { grid-area: div; flex-direction: row; justify-self: start; align-self: center; gap: .15rem; }
   .ml-boton { width: 2.5rem; height: 2.1rem; gap: 0; }
