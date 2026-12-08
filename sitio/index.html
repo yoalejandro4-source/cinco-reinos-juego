@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guerra de los Cinco Reinos — Juego de cartas</title>
-<meta name="description" content="Juego de cartas de fantasía: cinco reinos en guerra, partidas rápidas contra la IA o en línea. Gratis para Android y PC.">
+<title>Guerra de los Cinco Reinos — Juego de cartas de fantasía</title>
+<meta name="description" content="Juego de cartas de fantasía: cinco reinos en guerra, partidas rápidas contra la IA o en línea. Gratis para Android, PC y navegador.">
+<meta name="theme-color" content="#07060d">
 <meta property="og:title" content="Guerra de los Cinco Reinos">
 <meta property="og:description" content="Elegí tu reino, armá tu mazo y conquistá. Gratis para Android, PC y navegador.">
 <meta property="og:image" content="media/portada.webp">
 <link rel="icon" href="media/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="estilo.css">
+<script defer src="animaciones.js"></script>
 </head>
 <body>
 
-<header class="barra">
-  <a class="marca" href="#inicio"><img src="media/icono.png" alt=""> Cinco Reinos</a>
+<header class="barra" id="barra">
+  <a class="marca" href="#inicio"><img src="media/icono.png" alt="" width="36" height="36"> Cinco Reinos</a>
   <nav aria-label="Secciones">
     <a href="#reinos">Reinos</a>
+    <a href="#escenarios">Escenarios</a>
     <a href="#legendarias">Legendarias</a>
     <a href="#como">Cómo se juega</a>
     <a class="boton chico" href="#descargar">Jugar gratis</a>
@@ -24,7 +29,9 @@
 </header>
 
 <main>
-<section id="inicio" class="hero">
+
+<!-- Portada: videos de los 5 reinos, chispas que suben y el título que aparece -->
+<section id="inicio" class="hero" aria-labelledby="titulo">
   <div class="hero-mosaico" aria-hidden="true">
     <video src="media/hielo.mp4" poster="media/hielo.jpg" autoplay muted loop playsinline></video>
     <video src="media/fuego.mp4" poster="media/fuego.jpg" autoplay muted loop playsinline></video>
@@ -33,88 +40,125 @@
     <video src="media/corona.mp4" poster="media/corona.jpg" autoplay muted loop playsinline></video>
   </div>
   <div class="hero-velo"></div>
-  <div class="hero-texto">
-    <p class="etiqueta">Juego de cartas de fantasía</p>
-    <h1>Guerra de los<br><span>Cinco Reinos</span></h1>
-    <p class="bajada">Elegí tu reino, armá tu mazo y llevá a tus héroes a la batalla. Partidas rápidas contra la IA o contra otros jugadores en línea.</p>
-    <div class="acciones">
-      <a class="boton" href="../">▶ Jugar en el navegador</a>
-      <a class="boton secundario" href="#descargar">Descargar</a>
+  <canvas id="chispas" aria-hidden="true"></canvas>
+  <div class="hero-texto" id="hero-texto">
+    <p class="etiqueta entra" style="--d:.1s">Juego de cartas de fantasía</p>
+    <h1 id="titulo">
+      <span class="linea entra" style="--d:.25s">Guerra de los</span>
+      <span class="linea dorada entra" style="--d:.45s">Cinco Reinos</span>
+    </h1>
+    <p class="bajada entra" style="--d:.7s">Elegí tu reino, armá tu mazo y llevá a tus héroes a la batalla. Partidas rápidas contra la IA o contra otros jugadores en línea.</p>
+    <div class="acciones entra" style="--d:.9s">
+      <a class="boton brillo" href="#descargar">⚔️ Jugar gratis</a>
+      <a class="boton secundario" href="../">▶ Probar en el navegador</a>
+    </div>
+  </div>
+  <a class="bajar" href="#cifras" aria-label="Bajar"><span></span></a>
+</section>
+
+<!-- Cifras que cuentan solas al aparecer -->
+<section id="cifras" class="cifras" aria-label="El juego en números">
+  <div class="cifra revelar"><b data-hasta="5">5</b><span>reinos en guerra</span></div>
+  <div class="cifra revelar" style="--d:.1s"><b data-hasta="56">56</b><span>cartas ilustradas</span></div>
+  <div class="cifra revelar" style="--d:.2s"><b data-hasta="15">15</b><span>fusiones secretas</span></div>
+  <div class="cifra revelar" style="--d:.3s"><b data-hasta="20">20</b><span>escenarios de batalla</span></div>
+</section>
+
+<!-- Reinos: elegís uno y cambia todo el escenario -->
+<section id="reinos" class="seccion" aria-labelledby="t-reinos">
+  <h2 id="t-reinos" class="revelar">Elegí tu reino</h2>
+  <p class="intro revelar">Cada reino pelea a su manera. Tocá uno para entrar a su tierra.</p>
+  <div class="reino-vista revelar" id="reino-vista" style="--c1:#7af4ff;--c2:#1677ff">
+    <div class="reino-fondos" id="reino-fondos" aria-hidden="true"></div>
+    <div class="reino-info">
+      <p class="reino-icono" id="reino-icono">❄️</p>
+      <h3 id="reino-nombre">Reino del Hielo</h3>
+      <p class="lema" id="reino-lema">“El invierno no perdona.”</p>
+      <p class="reino-estilo" id="reino-estilo">Congela enemigos y levanta murallas.</p>
+      <figure class="reino-leyenda">
+        <img id="reino-carta" src="media/h8.webp" alt="" width="150" height="100">
+        <figcaption><small>Su legendaria</small><b id="reino-carta-nombre">Ymir, Señora del Invierno</b></figcaption>
+      </figure>
+    </div>
+    <div class="selector" role="tablist" aria-label="Reinos" id="selector">
+      <button role="tab" aria-selected="true" data-reino="hielo" style="--c1:#7af4ff">❄️<span>Hielo</span></button>
+      <button role="tab" aria-selected="false" data-reino="fuego" style="--c1:#ffb02e">🔥<span>Fuego</span></button>
+      <button role="tab" aria-selected="false" data-reino="arcano" style="--c1:#ea85ff">🔮<span>Arcano</span></button>
+      <button role="tab" aria-selected="false" data-reino="bosque" style="--c1:#2bff88">🌳<span>Bosque</span></button>
+      <button role="tab" aria-selected="false" data-reino="corona" style="--c1:#ffd84a">👑<span>Corona</span></button>
+    </div>
+    <div class="reino-progreso" aria-hidden="true"><span id="reino-barra"></span></div>
+  </div>
+</section>
+
+<!-- Escenarios: dos cintas que se mueven en sentidos opuestos -->
+<section id="escenarios" class="seccion oscura sin-lados" aria-labelledby="t-escenarios">
+  <h2 id="t-escenarios" class="revelar">20 campos de batalla</h2>
+  <p class="intro revelar">Cada partida se pelea en un escenario de tu reino: auroras heladas, ríos de lava, círculos arcanos, bosques sagrados y salones dorados.</p>
+  <div class="cinta" data-sentido="izq" aria-hidden="true"><div class="pista"></div></div>
+  <div class="cinta" data-sentido="der" aria-hidden="true"><div class="pista"></div></div>
+</section>
+
+<!-- Legendarias: abanico de cartas que se inclinan con el mouse -->
+<section id="legendarias" class="seccion" aria-labelledby="t-leg">
+  <h2 id="t-leg" class="revelar">Las cartas legendarias</h2>
+  <p class="intro revelar">Una por reino. Cuando bajan a la mesa, cambian la partida.</p>
+  <div class="cartas">
+    <figure class="carta revelar" style="--c:#7af4ff;--d:0s"><div class="carta-cara"><img src="media/h8.webp" alt="Ymir, Señora del Invierno" loading="lazy" width="300" height="200"><figcaption><b>Ymir</b>Señora del Invierno</figcaption></div></figure>
+    <figure class="carta revelar" style="--c:#ffb02e;--d:.1s"><div class="carta-cara"><img src="media/f8.webp" alt="Ignis, Dragón del Apocalipsis" loading="lazy" width="300" height="200"><figcaption><b>Ignis</b>Dragón del Apocalipsis</figcaption></div></figure>
+    <figure class="carta revelar" style="--c:#ea85ff;--d:.2s"><div class="carta-cara"><img src="media/a8.webp" alt="Nyx, Devoradora de Estrellas" loading="lazy" width="300" height="200"><figcaption><b>Nyx</b>Devoradora de Estrellas</figcaption></div></figure>
+    <figure class="carta revelar" style="--c:#2bff88;--d:.3s"><div class="carta-cara"><img src="media/b8.webp" alt="Sylvara, Reina del Bosque" loading="lazy" width="300" height="200"><figcaption><b>Sylvara</b>Reina del Bosque</figcaption></div></figure>
+    <figure class="carta revelar" style="--c:#ffd84a;--d:.4s"><div class="carta-cara"><img src="media/c8.webp" alt="Rey Aldric el Invicto" loading="lazy" width="300" height="200"><figcaption><b>Aldric</b>el Invicto</figcaption></div></figure>
+  </div>
+</section>
+
+<!-- Así se ve: el celular flotando con una partida real -->
+<section id="juego" class="seccion oscura" aria-labelledby="t-juego">
+  <div class="juego-grilla">
+    <div class="celu revelar">
+      <div class="celu-marco"><img src="media/juego.webp" alt="Una partida de Fuego contra Arcano en el celular" width="480" height="1004" loading="lazy"></div>
+      <div class="celu-luz" aria-hidden="true"></div>
+    </div>
+    <div class="juego-texto">
+      <h2 id="t-juego" class="revelar">Así se ve una partida</h2>
+      <ul class="ventajas">
+        <li class="revelar" style="--d:.05s"><span>⚔️</span><div><b>Partidas de 5 a 10 minutos</b>Ideal para jugar en cualquier momento.</div></li>
+        <li class="revelar" style="--d:.15s"><span>🤖</span><div><b>IA para practicar</b>Y un Modo Aventura con rivales que te hablan.</div></li>
+        <li class="revelar" style="--d:.25s"><span>🌐</span><div><b>En línea contra otros</b>Ranking, amigos, chat y partidas amistosas.</div></li>
+        <li class="revelar" style="--d:.35s"><span>🎁</span><div><b>Cofres, misiones y logros</b>Conseguí cartas nuevas y armá hasta 5 mazos.</div></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="reinos" class="seccion">
-  <h2>Cinco reinos, cinco formas de pelear</h2>
-  <p class="intro">Cada reino tiene su propio estilo. Elegí el que va con vos… o mezclá dos y fusioná sus cartas.</p>
-  <div class="reinos">
-    <article class="reino" style="--c1:#7af4ff;--c2:#1677ff">
-      <video src="media/hielo.mp4" poster="media/hielo.jpg" autoplay muted loop playsinline></video>
-      <div class="reino-texto"><h3>❄️ Reino del Hielo</h3><p class="lema">“El invierno no perdona.”</p><p>Congela enemigos y levanta murallas.</p></div>
-    </article>
-    <article class="reino" style="--c1:#ffb02e;--c2:#ff2a1a">
-      <video src="media/fuego.mp4" poster="media/fuego.jpg" autoplay muted loop playsinline></video>
-      <div class="reino-texto"><h3>🔥 Reino del Fuego</h3><p class="lema">“Todo arde al final.”</p><p>Ataques veloces y daño directo.</p></div>
-    </article>
-    <article class="reino" style="--c1:#ea85ff;--c2:#7a1cff">
-      <video src="media/arcano.mp4" poster="media/arcano.jpg" autoplay muted loop playsinline></video>
-      <div class="reino-texto"><h3>🔮 Reino Arcano</h3><p class="lema">“El poder está en el conocimiento.”</p><p>Magia, robar cartas y maná extra.</p></div>
-    </article>
-    <article class="reino" style="--c1:#2bff88;--c2:#05864a">
-      <video src="media/bosque.mp4" poster="media/bosque.jpg" autoplay muted loop playsinline></video>
-      <div class="reino-texto"><h3>🌳 Reino del Bosque</h3><p class="lema">“La vida siempre vuelve.”</p><p>Bestias enormes, regeneración y curación.</p></div>
-    </article>
-    <article class="reino" style="--c1:#ffd84a;--c2:#d26a00">
-      <video src="media/corona.mp4" poster="media/corona.jpg" autoplay muted loop playsinline></video>
-      <div class="reino-texto"><h3>👑 Reino de la Corona</h3><p class="lema">“Por el rey y por la gloria.”</p><p>Humanos con escudos y ejércitos que se potencian.</p></div>
-    </article>
-  </div>
+<section id="como" class="seccion" aria-labelledby="t-como">
+  <h2 id="t-como" class="revelar">Cómo se juega</h2>
+  <ol class="pasos">
+    <li class="paso revelar" style="--d:0s"><span>1</span><h3>Elegí tu reino</h3><p>Cada reino trae su mazo y su héroe. Probalos todos.</p></li>
+    <li class="paso revelar" style="--d:.12s"><span>2</span><h3>Usá tu maná</h3><p>Cada turno tenés más maná para bajar unidades y lanzar hechizos.</p></li>
+    <li class="paso revelar" style="--d:.24s"><span>3</span><h3>Atacá y defendé</h3><p>Guardia, Escudo, Helada, Veloz… cada habilidad cuenta.</p></li>
+    <li class="paso revelar" style="--d:.36s"><span>4</span><h3>Fusioná cartas</h3><p>Combiná cartas de dos reinos y creá unidades nuevas.</p></li>
+  </ol>
 </section>
 
-<section id="legendarias" class="seccion oscura">
-  <h2>Las cartas legendarias</h2>
-  <p class="intro">Una por reino. Cuando bajan a la mesa, cambian la partida.</p>
-  <div class="cartas">
-    <figure class="carta" style="--c:#7af4ff"><img src="media/h8.webp" alt="Ymir, Señora del Invierno" loading="lazy"><figcaption><b>Ymir</b>Señora del Invierno</figcaption></figure>
-    <figure class="carta" style="--c:#ffb02e"><img src="media/f8.webp" alt="Ignis, Dragón del Apocalipsis" loading="lazy"><figcaption><b>Ignis</b>Dragón del Apocalipsis</figcaption></figure>
-    <figure class="carta" style="--c:#ea85ff"><img src="media/a8.webp" alt="Nyx, Devoradora de Estrellas" loading="lazy"><figcaption><b>Nyx</b>Devoradora de Estrellas</figcaption></figure>
-    <figure class="carta" style="--c:#2bff88"><img src="media/b8.webp" alt="Sylvara, Reina del Bosque" loading="lazy"><figcaption><b>Sylvara</b>Reina del Bosque</figcaption></figure>
-    <figure class="carta" style="--c:#ffd84a"><img src="media/c8.webp" alt="Rey Aldric el Invicto" loading="lazy"><figcaption><b>Aldric</b>el Invicto</figcaption></figure>
+<section id="descargar" class="descargar" aria-labelledby="t-desc">
+  <div class="descargar-fondo" id="descargar-fondo" aria-hidden="true"></div>
+  <div class="descargar-contenido">
+    <h2 id="t-desc" class="revelar">Tu reino te espera</h2>
+    <p class="intro revelar">Gratis, en el celular, en la compu o en el navegador.</p>
+    <div class="descargas">
+      <a class="descarga revelar" style="--d:0s" href="https://github.com/yoalejandro4-source/cinco-reinos-juego/releases/latest/download/CincoReinos.apk">
+        <span class="icono">📱</span><b>Android</b><small>Bajá la APK e instalala</small>
+      </a>
+      <a class="descarga revelar" style="--d:.1s" href="https://github.com/yoalejandro4-source/cinco-reinos-juego/releases/latest/download/CincoReinos-PC.zip">
+        <span class="icono">💻</span><b>PC</b><small>Descomprimí y abrí Jugar</small>
+      </a>
+      <a class="descarga revelar" style="--d:.2s" href="../">
+        <span class="icono">🌐</span><b>Navegador</b><small>Sin instalar nada</small>
+      </a>
+    </div>
+    <p class="nota revelar">En Android puede que te pida permitir “instalar apps de origen desconocido”. Es normal para juegos que no vienen de la tienda.</p>
   </div>
-</section>
-
-<section id="como" class="seccion">
-  <h2>Cómo se juega</h2>
-  <div class="pasos">
-    <div class="paso"><span>1</span><h3>Elegí tu reino</h3><p>Cada reino trae su mazo y su héroe. Probalos todos.</p></div>
-    <div class="paso"><span>2</span><h3>Usá tu maná</h3><p>Cada turno tenés más maná para bajar unidades y lanzar hechizos.</p></div>
-    <div class="paso"><span>3</span><h3>Atacá y defendé</h3><p>Guardia, Escudo, Helada, Veloz… cada habilidad cuenta.</p></div>
-    <div class="paso"><span>4</span><h3>Fusioná cartas</h3><p>Combiná cartas de dos reinos y creá unidades nuevas.</p></div>
-  </div>
-  <ul class="destacados">
-    <li>⚔️ Partidas de 5 a 10 minutos</li>
-    <li>🤖 IA para practicar cuando quieras</li>
-    <li>🌐 Modo en línea contra otros jugadores</li>
-    <li>🎁 Cofres, misiones y logros</li>
-    <li>📱 Funciona en celular y en la compu</li>
-    <li>💸 Gratis</li>
-  </ul>
-</section>
-
-<section id="descargar" class="seccion oscura">
-  <h2>Jugá ahora, gratis</h2>
-  <div class="descargas">
-    <a class="descarga" href="https://github.com/yoalejandro4-source/cinco-reinos-juego/releases/latest/download/CincoReinos.apk">
-      <span class="icono">📱</span><b>Android</b><small>Bajá la APK e instalala</small>
-    </a>
-    <a class="descarga" href="https://github.com/yoalejandro4-source/cinco-reinos-juego/releases/latest/download/CincoReinos-PC.zip">
-      <span class="icono">💻</span><b>PC</b><small>Descomprimí y abrí el juego</small>
-    </a>
-    <a class="descarga" href="../">
-      <span class="icono">🌐</span><b>Navegador</b><small>Sin instalar nada</small>
-    </a>
-  </div>
-  <p class="nota">En Android puede que te pida permitir “instalar apps de origen desconocido”. Es normal para juegos que no vienen de la tienda.</p>
 </section>
 
 </main>
