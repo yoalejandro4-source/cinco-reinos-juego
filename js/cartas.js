@@ -20,7 +20,7 @@
   });
 
   // 'rara' se muestra como "Poco común" (el id interno se mantiene para no romper perfiles guardados).
-  const RAREZAS = Object.freeze({ comun: 'Común', rara: 'Poco común', epica: 'Épica', mitica: 'Mítica', legendaria: 'Legendaria', fusion: 'Fusión', token: 'Ficha' });
+  const RAREZAS = Object.freeze({ comun: 'Común', rara: 'Poco común', epica: 'Épica', mitica: 'Mítica', legendaria: 'Legendaria', botin: 'Botín del Gremio', fusion: 'Fusión', token: 'Ficha' });
   const ORDEN_RAREZAS = Object.freeze(['comun', 'rara', 'epica', 'mitica', 'legendaria']);
 
   // ---- Fábricas -----------------------------------------------------------
@@ -95,6 +95,14 @@
     unidad('f7', 'Elemental de Magma', 'fuego', 'epica', 6, 5, 6, '🌋', ['guardia'], [dano(3, 'elegir')]),
     unidad('f9', 'Señor de las Brasas', 'fuego', 'mitica', 7, 6, 5, '😈', ['veloz', 'robovida'], [dano(3, 'heroe')]),
     unidad('f8', 'Ignis, Dragón del Apocalipsis', 'fuego', 'legendaria', 8, 7, 6, '🐲', ['veloz'], [dano(2, 'todosYHeroe')]),
+
+    // BOTÍN DEL GREMIO DE LADRONES: no salen en sobres ni se fabrican. Cada una se gana
+    // una sola vez venciendo a su jefe bandido en la aventura del Gremio (js/gremio.js).
+    unidad('g1', 'Vesna, la de las Mil Caras', 'arcano', 'botin', 5, 4, 4, '🎭', ['escudo'], [robar(1), dano(2, 'elegir')]),
+    unidad('g2', 'Zarza, la Cazadora Furtiva', 'bosque', 'botin', 4, 4, 3, '🏹', ['veloz'], [dano(2, 'elegir'), curar(2)]),
+    unidad('g3', 'Garrick, el Caballero Desertor', 'corona', 'botin', 5, 4, 5, '🗡️', ['escudo', 'robovida'], [buff(1, 1, 'aliados')]),
+    unidad('g4', 'Brasa, la Incendiaria', 'fuego', 'botin', 4, 4, 3, '🧨', ['veloz'], [dano(1, 'todos'), dano(2, 'heroe')]),
+    unidad('g5', 'Kael Mano Helada', 'hielo', 'botin', 5, 3, 6, '🧤', ['helada'], [congelar('elegirUnidad'), robar(1)]),
   ]);
 
   // Fichas: aparecen por efectos, no van en el mazo.

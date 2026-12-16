@@ -39,3 +39,8 @@
 .con-arte.rareza-mitica .carta-imagen { top: 9.0%; right: auto; bottom: auto; left: 16.0%; width: calc(100% - 16.0% - 16.5%); height: calc(100% - 9.0% - 10.2%); object-position: 50% 35%; }
 .con-arte.rareza-legendaria .carta-imagen { top: 7.8%; right: auto; bottom: auto; left: 14.6%; width: calc(100% - 14.6% - 14.6%); height: calc(100% - 7.8% - 9.2%); object-position: 50% 35%; }
 .con-arte.rareza-token .carta-imagen { top: 5.1%; right: auto; bottom: auto; left: 10.8%; width: calc(100% - 10.8% - 11.1%); height: calc(100% - 5.1% - 5.9%); }
+
+/* Botín del Gremio: el marco legendario teñido de esmeralda */
+.con-arte.rareza-botin .carta-marco-img { background-image: url('../arte/marcos/legendaria.webp'); filter: hue-rotate(105deg) saturate(1.15); }
+.liviano .con-arte.rareza-botin .carta-marco-img { background-image: url('../arte/marcos/mini/legendaria.webp'); }
+.con-arte.rareza-botin .carta-imagen { top: 7.8%; right: auto; bottom: auto; left: 14.6%; width: calc(100% - 14.6% - 14.6%); height: calc(100% - 7.8% - 9.2%); object-position: 50% 35%; }

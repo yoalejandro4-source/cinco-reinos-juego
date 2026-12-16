@@ -69,5 +69,30 @@
     return escena(`cine-revelar rev-${rareza}`, html, r.ms, `--c1:${r.color};--c2:${r.color2}`);
   }
 
-  raiz.Cine = Object.freeze({ fusion, revelar, REVELACION });
+  /**
+   * El Gremio de Ladrones: entra una llave, gira en la cerradura de una bóveda, la puerta
+   * se parte en dos, sale luz dorada con monedas y aparecen los cinco jefes.
+   */
+  const DURACION_GREMIO_MS = 5200;
+  function gremio({ jefes }) {
+    const monedas = Array.from({ length: 16 }, (_, i) =>
+      `<i style="--a:${Math.round((360 / 16) * i + (i % 3) * 7)}deg;--d:${(0.7 + (i % 4) * 0.2).toFixed(2)};--g:${(i * 53) % 360}deg"></i>`).join('');
+    const caras = (jefes || []).map((j, i) => `<span style="--i:${i}"><b>${j.icono}</b><small>${j.reino}</small></span>`).join('');
+    const html = `
+      <div class="cine-franja arriba"></div><div class="cine-franja abajo"></div>
+      <div class="cg-niebla"></div>
+      <div class="cg-luz"></div><div class="cg-rayos"></div>
+      <div class="cg-puerta"><div class="cg-hoja izq"></div><div class="cg-hoja der"></div>
+        <div class="cg-rueda"><div class="cg-cerradura"></div></div></div>
+      <div class="cg-llave">🗝️</div>
+      <div class="cg-onda"></div>
+      <div class="cg-monedas">${monedas}</div>
+      <div class="cg-textos"><div class="cg-titulo">El Gremio de Ladrones</div>
+        <div class="cg-sub">Bienvenido, bandido. Cinco jefes te esperan.</div></div>
+      <div class="cg-jefes">${caras}</div>
+      <div class="cine-saltar">Tocá para seguir</div>`;
+    return escena('cine-gremio', html, DURACION_GREMIO_MS);
+  }
+
+  raiz.Cine = Object.freeze({ fusion, revelar, gremio, REVELACION });
 })(this);

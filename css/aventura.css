@@ -46,3 +46,19 @@
 .av-retrato i { position: absolute; right: -2px; bottom: -2px; font-style: normal; font-size: .8rem; padding: .05rem .25rem; border-radius: 8px; background: rgba(0, 0, 0, .75); }
 .av-etapa.cerrada .av-retrato { filter: grayscale(1) brightness(.5); }
 .av-etapa.jefe .av-retrato { border-color: #ffd45a; box-shadow: 0 0 14px rgba(255, 190, 40, .6); }
+
+/* ---- Aventura especial: El Gremio de Ladrones (se compra con oro) ---- */
+.av-capitulo.gr-gremio { --c1: #3dffb0; --c3: #07150f; --n: 0;
+  border-color: #c9a43a; box-shadow: 0 10px 30px rgba(0, 0, 0, .6), 0 0 26px rgba(61, 255, 176, .3);
+  background: radial-gradient(ellipse at 85% 20%, rgba(61, 255, 176, .18), transparent 55%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 14px), linear-gradient(160deg, #0d2219, #050a08 70%); }
+.gr-gremio .av-cabeza h3 { text-shadow: 0 0 14px #3dffb0, 0 2px 3px #000; }
+.gr-gremio.bloqueado-compra { text-align: left; }
+.gr-comprar { margin-top: .2rem; animation: gr-latido 2.2s ease-in-out infinite; }
+.gr-comprar:disabled { animation: none; filter: grayscale(.6); opacity: .7; cursor: not-allowed; }
+@keyframes gr-latido { 50% { box-shadow: 0 0 26px rgba(255, 210, 90, .8); transform: scale(1.03); } }
+.gr-falta { display: block; margin-top: .45rem; color: #ffd27a; font-size: .8rem; }
+.gr-jefes { grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+.gr-jefe.abierta { border-color: var(--c1); }
+.col-botin { display: block; margin-top: .35rem; font-size: .72rem; color: #7dffc4; text-align: center; }
+.gr-cines { display: flex; flex-wrap: wrap; gap: .5rem; margin: -.3rem 0 .7rem; }

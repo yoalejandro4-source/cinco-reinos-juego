@@ -6,7 +6,7 @@
   const E = raiz.Economia;
   const R = raiz.Render;
 
-  const ICONO_RAREZA = Object.freeze({ comun: '⚪', rara: '🔷', epica: '🟣', mitica: '🔴', legendaria: '🌟' });
+  const ICONO_RAREZA = Object.freeze({ comun: '⚪', rara: '🔷', epica: '🟣', mitica: '🔴', legendaria: '🌟', botin: '🗝️' });
   const LEYENDA = Object.freeze({ bosque: 'b8', corona: 'c8', hielo: 'h8', arcano: 'a8', fuego: 'f8' });
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const estiloReino = (id) => { const r = D.REINOS[id]; return `--c1:${r.c1};--c2:${r.c2};--c3:${r.c3}`; };
@@ -161,7 +161,8 @@
     return `<div class="col-carta ${tengo ? '' : 'no-tengo'}">
       ${R.htmlCarta(c)}
       <div class="col-cantidad">${tengo}/${max}</div>
-      ${tengo < max ? `<button class="boton boton-chico boton-fabricar" data-accion="fabricar" data-id="${c.id}" ${puedeFabricar ? '' : 'disabled'}>Fabricar ✨${costo}</button>` : ''}
+      ${tengo < max && costo == null ? '<small class="col-botin">🗝️ Se gana en el Gremio de Ladrones</small>' : ''}
+      ${tengo < max && costo != null ? `<button class="boton boton-chico boton-fabricar" data-accion="fabricar" data-id="${c.id}" ${puedeFabricar ? '' : 'disabled'}>Fabricar ✨${costo}</button>` : ''}
     </div>`;
   }
 
@@ -181,7 +182,7 @@
     return `<div class="pantalla coleccion">
       ${encabezado('Colección', p)}
       <div class="tabs">${tabs}</div>
-      <p class="lema-tab">Tenés <b>${totalColeccion(p)}</b> de <b>${D.CARTAS.length}</b> cartas. Las que te faltan salen en sobres o se fabrican con ✨ esencia.</p>
+      <p class="lema-tab">Tenés <b>${totalColeccion(p)}</b> de <b>${D.CARTAS.length}</b> cartas. Las que te faltan salen en sobres o se fabrican con ✨ esencia; las de 🗝️ Botín se ganan en el Gremio de Ladrones.</p>
       <div class="grilla">${contenido}</div>
     </div>`;
   }

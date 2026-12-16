@@ -135,3 +135,11 @@
 .heroe-retrato span:first-child { top: .12em; left: .15em; }
 .heroe-retrato span:last-child { bottom: .12em; right: .15em; }
 .heroe .gema { font-size: 1em; bottom: -.4em; right: -.55em; }
+
+/* Botín del Gremio: marco esmeralda y oro viejo (solo se gana en la aventura del Gremio) */
+.rareza-botin { --marco: linear-gradient(145deg, #e8ffd6, #19b37a 35%, #0b3d2a 62%, #d9b44a); --brillo: rgba(40, 230, 150, .8); }
+.carta.rareza-botin::after {
+  content: ''; position: absolute; inset: 0; border-radius: 1em; pointer-events: none; z-index: 5; mix-blend-mode: overlay;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .7) 45%, transparent 60%); background-size: 250% 100%;
+  animation: brillo 3.2s ease-in-out infinite;
+}

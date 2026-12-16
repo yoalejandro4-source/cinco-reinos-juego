@@ -25,6 +25,20 @@
     raiz.Sonido.volumenes(si ? m * MUSICA_BAJA : m, undefined);
   }
 
+  const HUIDA_MS = 2600;
+  /** El jefe escapa: nube de escarcha, el retrato se desvanece y quedan copos cayendo. */
+  function huir(capa) {
+    if (capa.querySelector('.es-huida')) return;
+    const nube = document.createElement('div');
+    nube.className = 'es-huida';
+    nube.innerHTML = Array.from({ length: 28 }, (_, k) =>
+      `<i style="--x:${(k * 37) % 100}%;--d:${(k % 7) * 0.12}s;--t:${1.4 + (k % 5) * 0.25}s"></i>`).join('');
+    capa.appendChild(nube);
+    capa.classList.add('huyendo');
+    if (raiz.Sonido) raiz.Sonido.efecto('congelar');
+    setTimeout(() => capa.classList.add('se-fue'), HUIDA_MS);
+  }
+
   /**
    * Muestra una serie de líneas y resuelve cuando terminan.
    * personaje: { nombre, retrato (url) } del rival; jugador: { nombre }.
@@ -78,6 +92,7 @@
           if (n >= completo.length) mostrarTodo();
         }, LETRA_MS);
         hablar(l.id);
+        if (l.efecto === 'huida') huir(capa);
         if (raiz.Sonido && l.quien !== 'narrador') raiz.Sonido.efecto('voltear');
       }
 

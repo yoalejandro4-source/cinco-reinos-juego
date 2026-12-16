@@ -1,0 +1,117 @@
+/* El Gremio de Ladrones: escena de la bóveda al desbloquear (Cine.gremio) y el ambiente
+ * vivo de su sección en la Aventura. Solo transform/opacity para que ande en celular. */
+
+/* ---- Escena: la bóveda ---------------------------------------------------------------- */
+.cine-gremio { --oro: #ffd45a; --esmeralda: #3dffb0;
+  background: radial-gradient(ellipse at 50% 55%, #0f2a1e 0%, #050b08 60%, #000 100%); }
+.cg-niebla { inset: -20%; opacity: .55;
+  background: radial-gradient(ellipse 40% 18% at 25% 70%, rgba(120, 255, 200, .14), transparent 70%),
+    radial-gradient(ellipse 45% 20% at 75% 35%, rgba(120, 255, 200, .1), transparent 70%);
+  animation: cg-niebla 6s ease-in-out infinite alternate; }
+@keyframes cg-niebla { to { transform: translateX(6%) scale(1.08); } }
+
+.cg-puerta { width: min(62vmin, 340px); aspect-ratio: 1; z-index: 2; animation: cg-puerta-entra .6s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes cg-puerta-entra { from { transform: scale(.3) rotate(-25deg); opacity: 0; } }
+.cg-hoja { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
+.cg-hoja::before { content: ''; position: absolute; top: 0; bottom: 0; width: 200%; border-radius: 50%;
+  background: radial-gradient(circle, #26302b 0 30%, #5c6a62 31% 33%, #3c4842 34% 55%, #6b7a71 56% 58%, #2e3833 59% 80%, #8c7430 81% 84%, #1a211d 85%);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, .8); }
+.cg-hoja.der::before { right: 0; }
+.cg-hoja.izq { left: 0; transform-origin: left center; animation: cg-abre-izq .9s 1.45s cubic-bezier(.6, 0, .2, 1) forwards; }
+.cg-hoja.der { right: 0; transform-origin: right center; animation: cg-abre-der .9s 1.45s cubic-bezier(.6, 0, .2, 1) forwards; }
+@keyframes cg-abre-izq { to { transform: translateX(-62%) rotateY(55deg); opacity: .15; } }
+@keyframes cg-abre-der { to { transform: translateX(62%) rotateY(-55deg); opacity: .15; } }
+/* Remaches alrededor de la puerta */
+.cg-puerta::before { content: ''; position: absolute; inset: 4%; border-radius: 50%; z-index: 1;
+  background: repeating-conic-gradient(from 0deg, var(--oro) 0 2deg, transparent 2deg 22.5deg);
+  -webkit-mask: radial-gradient(circle, transparent 94%, #000 95%); mask: radial-gradient(circle, transparent 94%, #000 95%);
+  animation: cg-sale .5s 1.45s forwards; }
+.cg-rueda { position: absolute; inset: 31%; border-radius: 50%; z-index: 3;
+  background: repeating-conic-gradient(#c9a43a 0 10deg, #6d5413 10deg 45deg); box-shadow: 0 0 0 4px #2a210a, 0 0 22px rgba(255, 210, 90, .4);
+  animation: cg-gira .5s .95s cubic-bezier(.5, 0, .5, 1) forwards, cg-sale .4s 1.45s forwards; }
+.cg-cerradura { position: absolute; inset: 30%; border-radius: 50%; background: radial-gradient(circle, #000 0 22%, #1b1405 24% 60%, #c9a43a 62%); }
+@keyframes cg-gira { to { transform: rotate(180deg); } }
+@keyframes cg-sale { to { opacity: 0; transform: scale(1.3); } }
+
+.cg-llave { z-index: 4; font-size: min(15vmin, 80px); filter: drop-shadow(0 0 12px var(--oro));
+  animation: cg-llave-entra .6s .3s cubic-bezier(.2, .8, .3, 1) both, cg-llave-gira .45s .95s cubic-bezier(.5, 0, .5, 1.4) forwards, cg-sale .35s 1.45s forwards; }
+@keyframes cg-llave-entra { from { transform: translate(-40vw, 40vh) rotate(-200deg) scale(.4); opacity: 0; } }
+@keyframes cg-llave-gira { from { transform: rotate(0); } to { transform: rotate(90deg); } }
+
+.cg-luz { width: 120vmax; height: 120vmax; border-radius: 50%; z-index: 1; opacity: 0;
+  background: radial-gradient(circle, rgba(255, 236, 160, .95) 0, rgba(255, 190, 60, .5) 12%, rgba(61, 255, 176, .12) 32%, transparent 55%);
+  animation: cg-luz 1.4s 1.55s ease-out forwards; }
+@keyframes cg-luz { from { opacity: 0; transform: scale(.2); } 40% { opacity: 1; } to { opacity: .75; transform: scale(1); } }
+.cg-rayos { width: 140vmax; height: 140vmax; z-index: 1; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 220, 120, .22) 0 4deg, transparent 4deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 5%, transparent 45%); mask: radial-gradient(circle, #000 5%, transparent 45%);
+  animation: cg-rayos-luz .8s 1.6s ease-out forwards, cg-rayos-gira 14s linear infinite; }
+@keyframes cg-rayos-luz { to { opacity: 1; } }
+@keyframes cg-rayos-gira { to { transform: rotate(360deg); } }
+.cg-onda { width: 30vmin; height: 30vmin; border-radius: 50%; border: 3px solid var(--oro); z-index: 2; opacity: 0;
+  animation: cg-onda .9s 1.55s ease-out forwards; }
+@keyframes cg-onda { from { opacity: 1; transform: scale(.4); } to { opacity: 0; transform: scale(4); } }
+
+.cg-monedas { width: 0; height: 0; z-index: 5; }
+.cg-monedas i { position: absolute; left: -.6rem; top: -.6rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle at 35% 30%, #fff6c8, #ffd45a 40%, #a8780f 75%); box-shadow: 0 0 8px rgba(255, 210, 90, .9);
+  animation: cg-moneda 1.5s calc(1.75s + var(--d) * .15s) cubic-bezier(.2, .7, .4, 1) forwards; }
+@keyframes cg-moneda {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(0) rotateY(0); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(-34vmin * var(--d))) rotateY(720deg); } }
+
+.cg-textos { z-index: 6; top: 13vh; width: 92%; display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; }
+.cg-titulo { font-family: var(--fuente-epica, var(--fuente-titulo)); line-height: 1.05;
+  font-size: clamp(1.7rem, 7vw, 3.4rem); color: #fff7d6; letter-spacing: .04em;
+  text-shadow: 0 0 18px var(--oro), 0 0 40px rgba(61, 255, 176, .6), 0 3px 4px #000;
+  animation: cg-titulo .7s 2.3s cubic-bezier(.2, .9, .3, 1.3) both; }
+@keyframes cg-titulo { from { opacity: 0; transform: scale(2.2); filter: blur(6px); } }
+.cg-sub { color: #c9ffe6; font-size: clamp(.85rem, 3.4vw, 1.1rem); text-shadow: 0 2px 3px #000; animation: cine-entra .6s 2.8s both; }
+.cg-jefes { z-index: 6; bottom: 16vh; display: flex; gap: clamp(.4rem, 2.5vw, 1rem); }
+.cg-jefes span { display: grid; justify-items: center; gap: .15rem; width: clamp(2.8rem, 13vw, 4.2rem); padding: .4rem 0;
+  border-radius: 12px; background: rgba(0, 0, 0, .6); border: 2px solid #c9a43a; box-shadow: 0 0 14px rgba(61, 255, 176, .4);
+  animation: cg-jefe .5s calc(3.1s + var(--i) * .16s) cubic-bezier(.2, .9, .3, 1.5) both; }
+.cg-jefes b { font-size: clamp(1.3rem, 6vw, 2rem); }
+.cg-jefes small { font-size: .8rem; }
+@keyframes cg-jefe { from { opacity: 0; transform: translateY(40px) scale(.4); } }
+
+/* ---- Ambiente de la sección del Gremio --------------------------------------------------- */
+.gr-gremio > :not(.gr-ambiente) { position: relative; z-index: 1; }
+.gr-ambiente { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.gr-ambiente i { position: absolute; display: block; }
+.gr-niebla { inset: -30% -50%; opacity: .7;
+  background: radial-gradient(ellipse 30% 22% at 20% 80%, rgba(140, 255, 210, .12), transparent 70%),
+    radial-gradient(ellipse 35% 25% at 70% 90%, rgba(140, 255, 210, .1), transparent 70%),
+    radial-gradient(ellipse 25% 18% at 45% 60%, rgba(255, 255, 255, .05), transparent 70%);
+  animation: gr-niebla 14s ease-in-out infinite alternate; }
+@keyframes gr-niebla { to { transform: translateX(18%); } }
+/* Farol que se balancea y titila en la esquina */
+.gr-farol { top: -8px; right: 12%; width: 2px; height: 34px; background: #6d5413; transform-origin: top center; animation: gr-balanceo 3.2s ease-in-out infinite; }
+.gr-farol::after { content: ''; position: absolute; left: 50%; bottom: -14px; width: 16px; height: 20px; margin-left: -8px; border-radius: 5px 5px 8px 8px;
+  background: radial-gradient(circle at 50% 60%, #fff3b0, #ffb52a 45%, #8a4b00); box-shadow: 0 0 18px 6px rgba(255, 180, 60, .55), 0 0 70px 20px rgba(255, 160, 40, .18);
+  animation: gr-titila 2.3s steps(1) infinite; }
+@keyframes gr-balanceo { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes gr-titila { 0%, 100% { opacity: 1; } 12% { opacity: .65; } 18% { opacity: 1; } 61% { opacity: .8; } 64% { opacity: 1; } }
+/* Ojos en la oscuridad que parpadean */
+.gr-ojos { bottom: 18%; right: 5%; width: 26px; height: 6px;
+  background: radial-gradient(circle at 20% 50%, #7dffc4 0 2.5px, transparent 3.5px), radial-gradient(circle at 80% 50%, #7dffc4 0 2.5px, transparent 3.5px);
+  filter: drop-shadow(0 0 4px #3dffb0); animation: gr-parpadeo 5s infinite; }
+.gr-ojos.dos { bottom: auto; top: 38%; right: auto; left: 3%; width: 20px; animation-duration: 7s; animation-delay: 2.2s; opacity: .7; }
+@keyframes gr-parpadeo { 0%, 46%, 54%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.1); } 80% { opacity: 1; } 90% { opacity: 0; } 95% { opacity: 1; } }
+/* Monedas que destellan */
+.gr-moneda { width: 10px; height: 10px; border-radius: 50%; top: 22%; right: 30%;
+  background: radial-gradient(circle at 35% 30%, #fff6c8, #ffd45a 45%, #8a630c); box-shadow: 0 0 6px rgba(255, 210, 90, .8);
+  animation: gr-moneda 3.6s ease-in-out infinite; }
+.gr-moneda.dos { top: auto; bottom: 12%; right: 48%; animation-delay: 1.2s; }
+.gr-moneda.tres { top: 60%; right: 8%; width: 8px; height: 8px; animation-delay: 2.4s; }
+@keyframes gr-moneda { 0%, 100% { transform: translateY(0) rotateY(0); opacity: .35; } 50% { transform: translateY(-8px) rotateY(180deg); opacity: 1; } }
+
+/* Recién desbloqueado: la sección entra con un destello verde */
+.gr-gremio.recien-abierto { animation: gr-recien 1.4s ease-out both; }
+@keyframes gr-recien { 0% { box-shadow: 0 0 0 0 rgba(61, 255, 176, .9); transform: scale(.97); } 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, .6), 0 0 26px rgba(61, 255, 176, .3); } }
+.gr-gremio.recien-abierto .gr-jefe { animation: cg-jefe .5s calc(.2s + var(--n, 0) * .1s) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gr-ambiente i, .gr-ambiente i::after, .gr-comprar { animation: none !important; }
+}

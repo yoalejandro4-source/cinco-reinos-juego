@@ -50,7 +50,9 @@
 
   const coleccionables = () => Datos.CARTAS;
   const carta = (id) => Datos.porId[id];
-  const UNA_COPIA = Object.freeze(['mitica', 'legendaria']);
+  const UNA_COPIA = Object.freeze(['mitica', 'legendaria', 'botin']);
+  // Botín del Gremio: solo se gana en su aventura (no sale en sobres ni se fabrica).
+  const esBotin = (id) => Boolean(carta(id) && carta(id).rareza === 'botin');
   const maxCopias = (id) => (carta(id) && UNA_COPIA.includes(carta(id).rareza) ? REGLAS.copiasLegendaria : REGLAS.copiasMax);
   const hoyTexto = (fecha) => (fecha || new Date()).toISOString().slice(0, 10);
   const error = (perfil, mensaje) => ({ ok: false, perfil, error: mensaje });
@@ -170,12 +172,13 @@
   // ---- Fabricar --------------------------------------------------------------------------------
   function costoFabricar(id) {
     const c = carta(id);
-    return c ? REGLAS.fabricar[c.rareza] : null;
+    return c && !esBotin(id) ? REGLAS.fabricar[c.rareza] : null;
   }
 
   function fabricar(perfil, id) {
     const c = carta(id);
     if (!c || !coleccionables().includes(c)) return error(perfil, 'Esa carta no se puede fabricar.');
+    if (esBotin(id)) return error(perfil, 'Esta carta solo se gana en la aventura del Gremio de Ladrones.');
     if ((perfil.coleccion[id] || 0) >= maxCopias(id)) return error(perfil, 'Ya tenés todas las copias de esa carta.');
     const costo = REGLAS.fabricar[c.rareza];
     if (perfil.esencia < costo) return error(perfil, `Necesitás ${costo} de esencia.`);
@@ -212,7 +215,7 @@
     if (!c || !coleccionables().includes(c)) return error(perfil, 'Esa carta no va en el mazo.');
     if (perfil.mazo.length >= REGLAS.tamanoMazo) return error(perfil, `El mazo ya tiene ${REGLAS.tamanoMazo} cartas.`);
     const enMazo = perfil.mazo.filter((x) => x === id).length;
-    if (enMazo >= maxCopias(id)) return error(perfil, UNA_COPIA.includes(c.rareza) ? 'Solo 1 copia de cada mítica o legendaria.' : `Máximo ${REGLAS.copiasMax} copias.`);
+    if (enMazo >= maxCopias(id)) return error(perfil, UNA_COPIA.includes(c.rareza) ? 'Solo 1 copia de cada mítica, legendaria o botín.' : `Máximo ${REGLAS.copiasMax} copias.`);
     if (enMazo >= (perfil.coleccion[id] || 0)) return error(perfil, 'No tenés más copias de esa carta.');
     const reinos = reinosDeMazo(perfil.mazo);
     if (!reinos.includes(c.reino) && reinos.length >= REGLAS.reinosMax) return error(perfil, `Tu mazo ya usa ${REGLAS.reinosMax} reinos.`);
@@ -225,7 +228,7 @@
     return { ok: true, perfil: { ...perfil, mazo: perfil.mazo.filter((_, k) => k !== i) } };
   }
 
-  const ORDEN_RAREZA = Object.freeze({ legendaria: 0, mitica: 1, epica: 2, rara: 3, comun: 4 });
+  const ORDEN_RAREZA = Object.freeze({ botin: 0, legendaria: 0, mitica: 1, epica: 2, rara: 3, comun: 4 });
 
   /** Completa el mazo hasta 24 con las mejores cartas que tengas de sus reinos. */
   function autocompletarMazo(perfil) {
@@ -300,7 +303,7 @@
     REGLAS, SOBRES, perfilNuevo, cargar, guardar, cambiarNombre, alcanza, cobrar,
     comprarSobre, sumarCartas, fabricar, costoFabricar, maxCopias,
     reinosDeMazo, validarMazo, agregarAlMazo, quitarDelMazo, vaciarMazo, autocompletarMazo, registrarPartida,
-    RANGOS, rangoDe, registrarPvP, UNA_COPIA,
+    RANGOS, rangoDe, registrarPvP, UNA_COPIA, esBotin,
   });
   if (esNode) module.exports = Economia;
   else raiz.Economia = Economia;

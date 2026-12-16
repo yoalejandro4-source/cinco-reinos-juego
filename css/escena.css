@@ -22,3 +22,20 @@
 .es-saltar { position: absolute; top: max(.8rem, env(safe-area-inset-top, 0px)); right: .8rem; z-index: 2; font: inherit; font-family: var(--fuente-titulo);
   font-size: .8rem; padding: .45rem .9rem; border-radius: 999px; cursor: pointer; color: #fff3d0; background: rgba(0, 0, 0, .55); border: 1px solid rgba(255, 210, 120, .45); }
 .liviano .es-fondo { filter: brightness(.3); }
+
+/* Huida del jefe (línea con efecto 'huida'): estalla una nube de escarcha y el retrato desaparece */
+.es-huida { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.es-huida::before { content: ''; position: absolute; left: 50%; top: 42%; width: 140vmax; height: 140vmax; border-radius: 50%; transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, rgba(235, 250, 255, .95) 0%, rgba(160, 220, 255, .6) 30%, rgba(80, 140, 220, .15) 55%, transparent 70%);
+  animation: es-nube 2.6s ease-out forwards; }
+@keyframes es-nube { 0% { transform: translate(-50%, -50%) scale(0); opacity: 0; } 25% { opacity: 1; } 55% { transform: translate(-50%, -50%) scale(1); opacity: .95; } 100% { transform: translate(-50%, -50%) scale(1.15); opacity: 0; } }
+.es-huida i { position: absolute; top: -6%; left: var(--x); width: .5rem; height: .5rem; border-radius: 50%; background: #fff; box-shadow: 0 0 8px #bfe8ff;
+  animation: es-copo var(--t) var(--d) linear infinite; }
+@keyframes es-copo { to { transform: translate(2.5rem, 110vh) rotate(240deg); opacity: .2; } }
+#escena.huyendo .es-retrato { animation: es-escapa 1.6s .35s cubic-bezier(.5, 0, .7, .4) forwards; }
+@keyframes es-escapa { 0% { filter: brightness(1.6) saturate(.3) hue-rotate(160deg); }
+  40% { transform: translateX(-46%) scale(1.03); opacity: .9; }
+  100% { transform: translateX(-10%) translateY(-4%) scale(.6); opacity: 0; filter: blur(14px) brightness(2.2); } }
+#escena.se-fue .es-retrato { opacity: 0; animation: none; }
+#escena.se-fue .es-fondo { filter: blur(18px) brightness(.25) saturate(.4) hue-rotate(160deg); transition: filter 1s; }
+@media (prefers-reduced-motion: reduce) { .es-huida i { animation: none; display: none; } #escena.huyendo .es-retrato { animation-duration: .4s; } }

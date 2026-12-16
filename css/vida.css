@@ -149,3 +149,4 @@
 @media (prefers-reduced-motion: reduce) {
   .carta-clima, .ficha-clima, .carta-icono, .ficha-icono, .carta-aura, .carta-sombra, .carta-holo, .carta-rayos { animation: none !important; }
 }
+.rareza-botin { --holo: .34; }

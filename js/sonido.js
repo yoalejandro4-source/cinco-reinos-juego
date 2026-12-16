@@ -291,6 +291,15 @@
       arpegio(notas, 0.045, { tipo: 'triangle', vol: 0.07, dur: 0.35, delay: 0.08, reverb: 0.5 });
       campana(midi(notas[notas.length - 1] + 12), 0.08, 1.1, { delay: 0.08 + notas.length * 0.045, reverb: 0.7 });
     },
+    // Bóveda del Gremio: llave que entra, cerrojo que gira, puerta pesada y lluvia de monedas.
+    boveda: () => {
+      ruido({ dur: 0.08, vol: 0.12, f: 3200, q: 3, tipo: 'bandpass', delay: 0.55 });
+      [0.95, 1.1, 1.25].forEach((d) => ruido({ dur: 0.05, vol: 0.14, f: 2400, q: 4, tipo: 'bandpass', delay: d }));
+      tambor(48, 0.6, 1.5, { delay: 1.45, reverb: 0.6 });
+      ruido({ dur: 1.0, vol: 0.12, f: 180, f1: 60, tipo: 'lowpass', delay: 1.5 });
+      for (let i = 0; i < 10; i++) campana(1800 + ((i * 397) % 1600), 0.035, 0.35, { delay: 1.9 + i * 0.07, reverb: 0.4 });
+      arpegio([67, 71, 74, 79, 83], 0.08, { tipo: 'triangle', vol: 0.06, dur: 0.7, delay: 2.4, reverb: 0.7 });
+    },
     fusion: () => {
       ruido({ dur: 1.0, vol: 0.14, f: 200, f1: 6000, tipo: 'lowpass', at: 0.6 });
       tono({ f: 110, f1: 440, dur: 1.0, vol: 0.06, tipo: 'sawtooth', at: 0.7, filtro: { f: 300, f1: 3000 } });
