@@ -194,7 +194,7 @@
       {
         intro: [
           ['narrador', 'En el patio del Gremio, una flecha se clava a un dedo de tu cara.'],
-          ['rival', 'Fallé a propósito. Soy Zarza, puesto cuatro. ¿Vos dicés que quemaste los robles de Sylvara?'],
+          ['rival', 'Fallé a propósito. Soy Zarza, puesto cuatro. ¿Vos decís que quemaste los robles de Sylvara?'],
           ['heroe', 'Con una túnica violeta y una antorcha. Ahora el Bosque odia a la Torre.'],
           ['rival', 'Cualquiera cuenta una historia. Mostrame que tus cartas pegan tan rápido como mis flechas.'],
         ],
